@@ -79,6 +79,7 @@ namespace Afterfall.Services
 
             var session = new GameSession(content, world);
             session.Tech.Evaluate();
+            session.Story.Evaluate();
 
             foreach (SurvivorSeed sv in world.Layout.Survivors) Afterfall.Domain.Colony.ColonySystem.NewSurvivor(world, content, sv);
 

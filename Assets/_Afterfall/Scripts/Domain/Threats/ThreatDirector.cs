@@ -50,6 +50,9 @@ namespace Afterfall.Domain.Threats
 
         public int TargetPopulation { get; private set; }
 
+        /// <summary>Scales the standing population with the story's chapter; 1 (or unset) is the base game.</summary>
+        public Func<float> Difficulty { get; set; }
+
         public void Tick(double dt)
         {
             ThreatState t = _world.Threat;
@@ -60,7 +63,7 @@ namespace Afterfall.Domain.Threats
 
             Despawn();
             bool night = _world.Clock.IsNight;
-            TargetPopulation = (int)Math.Round((night ? 14 : 7) * _world.Settings.EnemyDensity + t.Heat / 12f);
+            TargetPopulation = (int)Math.Round((night ? 14 : 7) * _world.Settings.EnemyDensity * (Difficulty?.Invoke() ?? 1f) + t.Heat / 12f);
             int alive = _zombies.AliveCount;
             if (alive < TargetPopulation && now - t.LastSpawnAt >= SpawnCooldown)
             {

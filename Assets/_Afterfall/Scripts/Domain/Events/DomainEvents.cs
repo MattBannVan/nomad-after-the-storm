@@ -152,6 +152,39 @@ namespace Afterfall.Domain.Events
         public override string ToString() => $"TechnologyUnlocked {TechId}";
     }
 
+    public sealed class ChapterStarted : IGameEvent
+    {
+        public ChapterStarted(string chapterId, string name, int index)
+        {
+            ChapterId = chapterId;
+            Name = name;
+            Index = index;
+        }
+
+        public string ChapterId { get; }
+        public string Name { get; }
+        public int Index { get; }
+        public override string ToString() => $"ChapterStarted {ChapterId}";
+    }
+
+    public sealed class ObjectiveCompleted : IGameEvent
+    {
+        public ObjectiveCompleted(string chapterId, string objectiveId)
+        {
+            ChapterId = chapterId;
+            ObjectiveId = objectiveId;
+        }
+
+        public string ChapterId { get; }
+        public string ObjectiveId { get; }
+        public override string ToString() => $"ObjectiveCompleted {ChapterId}/{ObjectiveId}";
+    }
+
+    public sealed class StoryCompleted : IGameEvent
+    {
+        public override string ToString() => "StoryCompleted";
+    }
+
     public sealed class PlayerDamaged : IGameEvent
     {
         public PlayerDamaged(float amount, string source)

@@ -436,6 +436,10 @@ namespace Afterfall.Persistence
         public List<string> UnlockedTechs { get; set; } = new List<string>();
         public Dictionary<string, int> TechProgress { get; set; } = new Dictionary<string, int>();
 
+        /// <summary>Index of the story chapter being played (saves from before the story start it at the first).</summary>
+        public int StoryChapter { get; set; }
+        public bool StoryAnnounced { get; set; }
+
         /// <summary>Explored cells as a base64 bitset.</summary>
         public string ExploredCells { get; set; } = "";
 

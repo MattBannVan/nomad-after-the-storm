@@ -1,0 +1,218 @@
+[
+ {
+  "id": "quiet_city",
+  "name": "The Quiet City",
+  "difficulty": 1.0,
+  "description": "The grid is gone and the city is all there is. Take what the shelves still hold before someone else does.",
+  "objectives": [
+   {
+    "id": "city_food",
+    "description": "Find packaged food that keeps",
+    "trigger": "AcquireItem",
+    "target": "tinned_soup|canned_corned_beef|canned_peaches|canned_carrots|canned_pineapple|canned_mushroom_soup",
+    "count": 1
+   },
+   {
+    "id": "city_water",
+    "description": "Find something to carry water in",
+    "trigger": "AcquireItem",
+    "target": "water_bottle|empty_bottle|canteen|canteen_military|canteen_cowboy|flask",
+    "count": 1
+   },
+   {
+    "id": "city_opener",
+    "description": "Find a way into a sealed tin",
+    "trigger": "AcquireItem",
+    "target": "tin_opener|kitchen_knife|hunting_knife|handiknife|knife_pocket",
+    "count": 1
+   },
+   {
+    "id": "city_pack",
+    "description": "Find a bag to carry more",
+    "trigger": "AcquireItem",
+    "target": "bag_schoolbag|bag_hiking_bag|bag_hiking_bag_big|bag_schoolbag_travel|bag_hydration_backpack",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "id": "library",
+  "name": "The Library",
+  "difficulty": 1.15,
+  "description": "The books remember peoples who needed no city: they followed the animals that fed them and carried their homes with them.",
+  "objectives": [
+   {
+    "id": "read_foraging",
+    "description": "Read how gatherers knew which plants to eat",
+    "trigger": "ReadItem",
+    "target": "book_foraging",
+    "count": 1
+   },
+   {
+    "id": "read_trapping",
+    "description": "Read how hunters took game with cord and patience",
+    "trigger": "ReadItem",
+    "target": "book_trapping",
+    "count": 1
+   },
+   {
+    "id": "read_herding",
+    "description": "Read how herders lived beside their animals",
+    "trigger": "ReadItem",
+    "target": "book_husbandry|book_tracking",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "id": "old_tools",
+  "name": "Old Tools, New Hands",
+  "difficulty": 1.3,
+  "description": "Sinew cord, a flint blade, a waterskin, a fire drill, a spear. You cannot make those. Find what does the same work.",
+  "objectives": [
+   {
+    "id": "kit_cord",
+    "description": "Cord: find rope",
+    "trigger": "AcquireItem",
+    "target": "rope|sheet_rope|twine",
+    "count": 1
+   },
+   {
+    "id": "kit_blade",
+    "description": "Blade: find a knife that will skin and carve",
+    "trigger": "AcquireItem",
+    "target": "hunting_knife|kitchen_knife|flint_knife|handiknife|machete",
+    "count": 1
+   },
+   {
+    "id": "kit_fire",
+    "description": "Fire: find a way to light one",
+    "trigger": "AcquireItem",
+    "target": "lighter|matches|magnesium_firestarter|lighter_disposable",
+    "count": 1
+   },
+   {
+    "id": "kit_spear",
+    "description": "Point: make a spear",
+    "trigger": "CraftItem",
+    "target": "spear_crude|spear_crafted|spear_long",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "id": "water_shelter",
+  "name": "Water and Shelter",
+  "difficulty": 1.5,
+  "description": "Found water must be made safe, and a body needs somewhere dry and hidden to rest. Nomads raised a home in an hour and took it down in less.",
+  "objectives": [
+   {
+    "id": "safe_water",
+    "description": "Get the means to make water safe: tablets, or a vessel to boil it in",
+    "trigger": "AcquireItem",
+    "target": "water_purification_tablets|kettle",
+    "count": 1
+   },
+   {
+    "id": "camp_fire",
+    "description": "Build a campfire",
+    "trigger": "BuildStructure",
+    "target": "campfire",
+    "count": 1
+   },
+   {
+    "id": "camp_tent",
+    "description": "Get a shelter you can carry",
+    "trigger": "AcquireItem",
+    "target": "camping_tent_kit|improvised_tent_kit|hide_tent|tent",
+    "count": 1
+   },
+   {
+    "id": "camp_bed",
+    "description": "Get bedding you can carry",
+    "trigger": "AcquireItem",
+    "target": "sleeping_bag|sleeping_bag_hide|sleeping_bag_cheap|sleeping_bag_high_quality",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "id": "herd",
+  "name": "Following the Herd",
+  "difficulty": 1.75,
+  "description": "Leave the city. The animals know where the water and the grass are; learn their day and take only what the colony needs.",
+  "objectives": [
+   {
+    "id": "herd_trap",
+    "description": "Get a trap",
+    "trigger": "AcquireItem",
+    "target": "trap_snare|trap_stick|trap_cage|trap_box|trap_crate",
+    "count": 1
+   },
+   {
+    "id": "herd_meat",
+    "description": "Bring in fresh meat",
+    "trigger": "AcquireItem",
+    "target": "dead_rabbit|dead_squirrel|dead_bird|beef",
+    "count": 1
+   },
+   {
+    "id": "herd_fish",
+    "description": "Get the means to fish",
+    "trigger": "AcquireItem",
+    "target": "fishing_rod|crafted_fishing_rod|fishing_net",
+    "count": 1
+   },
+   {
+    "id": "herd_fruit",
+    "description": "Gather fruit or vegetables",
+    "trigger": "AcquireItem",
+    "target": "apple|peach|cherry|carrots|cabbage",
+    "count": 2
+   },
+   {
+    "id": "herd_dry",
+    "description": "Dry meat for the road",
+    "trigger": "CraftItem",
+    "target": "beef_jerky",
+    "count": 2
+   }
+  ]
+ },
+ {
+  "id": "youngest_oldest",
+  "name": "For the Youngest and the Oldest",
+  "difficulty": 2.0,
+  "description": "The oldest gave the colony what it has. The youngest are who it is for. Neither can fetch their own food.",
+  "objectives": [
+   {
+    "id": "colony_stew",
+    "description": "Cook food the very young and very old can eat",
+    "trigger": "CraftItem",
+    "target": "pot_of_stew|pot_of_soup",
+    "count": 3
+   },
+   {
+    "id": "colony_beds",
+    "description": "Make beds for those who cannot sleep on the ground",
+    "trigger": "BuildStructure",
+    "target": "bed|bed_double",
+    "count": 3
+   },
+   {
+    "id": "colony_stores",
+    "description": "Build stores for the road",
+    "trigger": "BuildStructure",
+    "target": "storage_crate",
+    "count": 2
+   },
+   {
+    "id": "colony_tent",
+    "description": "Make a hide tent, the shelter that moves with the herd",
+    "trigger": "CraftItem",
+    "target": "hide_tent",
+    "count": 1
+   }
+  ]
+ }
+]

@@ -54,6 +54,17 @@ A machine is a building with a `machine` block whose `station` matches its recip
 ```
 Triggers: `Start`, `AcquireItem` (first time the item is in the backpack), `BuildStructure`, `CraftItem` (hand, station or machine output; counts units), `DiscoverPoi`. All conditions must be met, along with all prerequisites.
 
+## Story: `story.json`
+```json
+{ "id": "old_tools", "name": "Old Tools, New Hands", "description": "...", "difficulty": 1.3,
+  "objectives": [ { "id": "kit_cord", "description": "Cord: find rope", "trigger": "AcquireItem", "target": "rope|sheet_rope|twine", "count": 1 } ] }
+```
+- Chapters are played in file order. When every objective of the active chapter is met, the next opens; work done earlier still counts.
+- Objectives use the technology triggers and counters (`AcquireItem`, `CraftItem`, `BuildStructure`, `DiscoverPoi`, `ReadItem`). `target` may list alternatives with `|`; their counts are added together.
+- An item is acquired once (the first time it is carried), so an `AcquireItem` count cannot exceed the number of alternatives. Gear set up from the backpack (tents, sleeping bags, traps) is not a `BuildStructure`.
+- `difficulty` multiplies the threat director's standing population; it must be positive and never fall from one chapter to the next. The first chapter's `1.0` is the base game.
+- `ContentValidator` checks ids, targets, counts and difficulty. Events: `ChapterStarted`, `ObjectiveCompleted`, `StoryCompleted`. Read the HUD state from `GameSession.Story` (`Active`, `Objectives()`, `Difficulty`).
+
 ## Resource nodes: `resource_nodes.json`
 ```json
 { "id": "ore_iron", "name": "Iron Ore Seam", "yields": [ { "itemId": "iron_ore", "min": 1, "max": 2, "chance": 1 } ],

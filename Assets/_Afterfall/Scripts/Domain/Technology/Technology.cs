@@ -84,6 +84,9 @@ namespace Afterfall.Domain.Technology
 
         public TechnologyState State { get; }
 
+        /// <summary>Called after activity is recorded, so the story can judge its objectives on the same counters.</summary>
+        public Action Recorded { get; set; }
+
         /// <summary>Records world activity and unlocks every technology whose conditions are now met.</summary>
         public void Record(UnlockTrigger trigger, string target, int count = 1)
         {
@@ -92,6 +95,7 @@ namespace Afterfall.Domain.Technology
             State.Progress.TryGetValue(key, out int current);
             State.Progress[key] = current + count;
             Evaluate();
+            Recorded?.Invoke();
         }
 
         /// <summary>

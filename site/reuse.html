@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nomad: After the Storm — what we reuse</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a class="brand" href="index.html">Nomad</a>
+  <a href="index.html">Vision</a>
+  <a class="here" href="reuse.html">What we reuse</a>
+  <a href="plan.html">Plan</a>
+  <a href="https://github.com/MattBannVan/nomad-after-the-storm">Repository</a>
+</nav>
+
+<header class="hero">
+  <div class="kicker">Reuse catalogue</div>
+  <h1>Build as little as <em>possible</em></h1>
+  <p>Everything below exists today and is licensed for use. Stars, licences and last-push dates were read from GitHub on 16 December 2026.</p>
+</header>
+
+<main>
+
+<section id="base">
+  <h2>The base: AFTERFALL</h2>
+  <p class="lead">One repository covers most of the game. We fork it rather than assemble a base from parts.</p>
+  <div class="grid">
+    <div class="card"><div class="big">441</div><p>C# scripts in a Unity 6000.3 LTS project, MIT licensed, pushed the day before this was written.</p></div>
+    <div class="card"><div class="big">463</div><p>tests that run without Unity. We ran them on a plain Linux machine: all passed, in 12 min 32 s.</p></div>
+    <div class="card"><div class="big">3,506</div><p>item definitions and 1,044 recipes as JSON, including rope, snares, tents, canteens, purification tablets, hides and books on trapping and tracking.</p></div>
+    <div class="card"><div class="big">64 km</div><p>procedural basin with a city, farms, roads and interiors, generated around the player and regenerated from a seed.</p></div>
+  </div>
+  <div class="cols">
+    <p><a href="https://github.com/Ale-Newport/AfterFall">Ale-Newport/AfterFall</a> is a third-person survival game whose rules run as a deterministic C# simulation with no Unity dependency. Unity renders it. That split is the reason to choose it: an agent can change a game rule, run the tests and know whether it worked without a Unity licence or a screen.</p>
+    <p>It has one star. We chose it on what could be checked rather than on popularity: the licence, the test run, the architecture documents, and continuous integration on three operating systems. Its own README says nobody has yet played it by hand, and that its art is procedural; both are true of our fork until we do the work.</p>
+  </div>
+</section>
+
+<section id="coverage">
+  <h2>The vision against the base</h2>
+  <p class="lead">What the fork gives on day one, from its documentation, content files and code. "Partly" means the system exists and needs extending.</p>
+  <div class="wrap"><table>
+    <tr><th>Vision feature</th><th>In the base</th><th>Evidence</th><th>Our work</th></tr>
+    <tr><td>Third-person survivor, follow camera</td><td><span class="tag yes">yes</span></td><td>Cinemachine shoulder camera and an elevated strategic camera</td><td>Opening drone shot (WP-03)</td></tr>
+    <tr><td>Keyboard and mouse</td><td><span class="tag yes">yes</span></td><td>Rebindable; documented in CONTROLS.md</td><td></td></tr>
+    <tr><td>Xbox controller</td><td><span class="tag part">partly</span></td><td>Only movement is bound to the left stick</td><td>Full bindings and menu navigation (WP-04)</td></tr>
+    <tr><td>Large procedural 3D landscape</td><td><span class="tag yes">yes</span></td><td>World version 3, biomes, city and building generation</td><td>Library, ranches, orchards, crossings (WP-18)</td></tr>
+    <tr><td>Storyline objectives of rising difficulty</td><td><span class="tag no">no</span></td><td>Technology unlocks exist; no story</td><td>Story system (WP-01, built), HUD (WP-02)</td></tr>
+    <tr><td>Health, stamina, hunger, thirst, warmth</td><td><span class="tag yes">yes</span></td><td>PlayerSystem, wounds, climate</td><td></td></tr>
+    <tr><td>Fresh water, cleaning water</td><td><span class="tag yes">yes</span></td><td>Fluids, boiling, purification tablets, purifier</td><td></td></tr>
+    <tr><td>Rest and temporary shelter</td><td><span class="tag yes">yes</span></td><td>Tent kits, hide tent, sleeping bags, campfires</td><td>Packing and moving camp (WP-13)</td></tr>
+    <tr><td>Weather</td><td><span class="tag yes">yes</span></td><td>Fronts, rain, thunderstorms, cold snaps, lightning</td><td>Solar storms (WP-20)</td></tr>
+    <tr><td>Large predators</td><td><span class="tag no">no</span></td><td></td><td>Wolf packs (WP-06)</td></tr>
+    <tr><td>Poisonous insects</td><td><span class="tag no">no</span></td><td>Insect repellent exists as an item only</td><td>Nests, stings, smoke, venom (WP-08)</td></tr>
+    <tr><td>Groups of hostile humans</td><td><span class="tag part">partly</span></td><td>Infected with perception, chase and search</td><td>Raiders with sentries and territory (WP-07)</td></tr>
+    <tr><td>Difficulty moderated by an algorithm</td><td><span class="tag part">partly</span></td><td>ThreatDirector: heat, population, fair spawns</td><td>One budget for every danger (WP-09)</td></tr>
+    <tr><td>Swim, float</td><td><span class="tag no">no</span></td><td>Deep water is only an obstacle</td><td>Swimming, rafts, sails (WP-10)</td></tr>
+    <tr><td>Climb, hang, swing</td><td><span class="tag part">partly</span></td><td>Ladders</td><td>Rope traversal (WP-11)</td></tr>
+    <tr><td>Herds that defend their young</td><td><span class="tag part">partly</span></td><td>Farm livestock that graze, feed and follow a lead; cow and calf products</td><td>Wild herds, routine, migration, defence (WP-05)</td></tr>
+    <tr><td>Trapping</td><td><span class="tag yes">yes</span></td><td>Snares, cage, box and stick traps for small game</td><td>Corral for calves (WP-05, WP-14)</td></tr>
+    <tr><td>Protein and vegetables</td><td><span class="tag part">partly</span></td><td>532 foods with spoilage and cooking</td><td>Diet needs of dependents (WP-12)</td></tr>
+    <tr><td>Warehouses with packaged goods</td><td><span class="tag yes">yes</span></td><td>Loot tables by building type, supermarkets</td><td>Guarded by raiders (WP-07)</td></tr>
+    <tr><td>Rope for traps, rafts, climbing, shelter</td><td><span class="tag part">partly</span></td><td>Rope, twine and sheet rope are items with recipes</td><td>Nine rope-built objects (WP-14)</td></tr>
+    <tr><td>A colony with young and old</td><td><span class="tag part">partly</span></td><td>Colonists with needs, jobs, skills, morale</td><td>Children and elders (WP-12)</td></tr>
+    <tr><td>The library and what it teaches</td><td><span class="tag part">partly</span></td><td>271 readable items; reading takes time and unlocks technology</td><td>Books teach registry recipes (WP-19)</td></tr>
+    <tr><td>Self-constructing registry</td><td><span class="tag no">no</span></td><td>A census tool exists for a different purpose</td><td>Built: <code>tools/registry</code></td></tr>
+    <tr><td>Meshy and ElevenLabs assets</td><td><span class="tag no">no</span></td><td>Art and audio are procedural</td><td>Pipeline built; import WP-16, WP-17</td></tr>
+  </table></div>
+  <p class="note">Of 24 features, 9 are present, 9 are partly present and 6 are absent. The partly-present ones are the cheapest kind of work: an agent extends a system that already has a shape, tests and a save format.</p>
+</section>
+
+<section id="tools">
+  <h2>Tools used as they are</h2>
+  <div class="wrap"><table>
+    <tr><th>Repository</th><th class="num">Stars</th><th>Licence</th><th>Last push</th><th>Used for</th></tr>
+    <tr><td><a href="https://github.com/meshy-dev/meshy-cli">meshy-dev/meshy-cli</a></td><td class="num">22</td><td>MIT</td><td>2026-12-14</td><td>Official Meshy command line: text to 3D, rigging, animation, with dry runs and a credit ceiling. Our asset pipeline calls it instead of the API. We ran its dry run: 30 credits per textured model</td></tr>
+    <tr><td><a href="https://github.com/meshy-dev/meshy-3d-agent">meshy-dev/meshy-3d-agent</a></td><td class="num"></td><td></td><td></td><td>Official agent skills that teach Claude and Copilot to drive the CLI within an approved budget</td></tr>
+    <tr><td><a href="https://github.com/elevenlabs/elevenlabs-python">elevenlabs/elevenlabs-python</a></td><td class="num">3,222</td><td></td><td></td><td>Reference for the sound-effect, music and speech endpoints our pipeline calls directly (no dependency added)</td></tr>
+    <tr><td><a href="https://github.com/elevenlabs/skills">elevenlabs/skills</a></td><td class="num">628</td><td>MIT</td><td></td><td>Official agent skills for sound effects, music and speech</td></tr>
+    <tr><td><a href="https://github.com/CoplayDev/unity-mcp">CoplayDev/unity-mcp</a></td><td class="num">16,728</td><td>MIT</td><td>2026-12-15</td><td>Lets Claude or Copilot drive the open Unity editor: scenes, console, tests. Added by <code>bootstrap.sh --install</code></td></tr>
+    <tr><td><a href="https://github.com/KhronosGroup/UnityGLTF">KhronosGroup/UnityGLTF</a> or Unity's glTFast package</td><td class="num">2,254</td><td>MIT</td><td>2026-12-14</td><td>Importing Meshy's GLB models (decided in WP-16 with the editor open)</td></tr>
+    <tr><td><a href="https://github.com/game-ci/unity-builder">game-ci/unity-builder</a>, <a href="https://github.com/game-ci/unity-test-runner">unity-test-runner</a></td><td class="num">1,120 / 274</td><td>MIT</td><td>2026-12-16</td><td>Unity tests and builds in GitHub Actions, once a Unity licence is stored as a repository secret</td></tr>
+  </table></div>
+</section>
+
+<section id="parts">
+  <h2>Parts to draw on for specific packages</h2>
+  <p class="lead">Not dependencies of the base. Each is a reference or a drop-in for one work package, to be read before writing new code.</p>
+  <div class="wrap"><table>
+    <tr><th>Repository</th><th class="num">Stars</th><th>Licence</th><th>Last push</th><th>For</th></tr>
+    <tr><td><a href="https://github.com/SebLague/Boids">SebLague/Boids</a></td><td class="num">951</td><td>MIT</td><td>2019-08-26</td><td>Herd cohesion and separation (WP-05)</td></tr>
+    <tr><td><a href="https://github.com/crashkonijn/GOAP">crashkonijn/GOAP</a></td><td class="num">1,786</td><td>Apache-2.0</td><td>2026-10-21</td><td>Goal planning for raiders, if the existing brain is not enough (WP-07)</td></tr>
+    <tr><td><a href="https://github.com/ashblue/fluid-behavior-tree">ashblue/fluid-behavior-tree</a></td><td class="num">1,191</td><td>MIT</td><td>2026-05-08</td><td>Code-driven behaviour trees for predators (WP-06)</td></tr>
+    <tr><td><a href="https://github.com/adammyhre/Unity-Utility-AI">adammyhre/Unity-Utility-AI</a></td><td class="num">105</td><td>Unlicense</td><td>2025-11-26</td><td>Utility scoring for animal routines (WP-05)</td></tr>
+    <tr><td><a href="https://github.com/jongallant/Unity-Verlet-Rope">jongallant/Unity-Verlet-Rope</a></td><td class="num">130</td><td>MIT</td><td>2019-10-14</td><td>Visible rope for climbing and swinging (WP-11)</td></tr>
+    <tr><td><a href="https://github.com/nicholas-maltbie/OpenKCC">nicholas-maltbie/OpenKCC</a></td><td class="num">805</td><td>MIT</td><td>2023-09-15</td><td>Kinematic character movement reference for ledges and swinging (WP-11)</td></tr>
+    <tr><td><a href="https://github.com/wave-harmonic/crest">wave-harmonic/crest</a></td><td class="num">3,979</td><td>MIT</td><td>2026-12-10</td><td>Water surface and buoyancy queries for rafts (WP-10)</td></tr>
+    <tr><td><a href="https://github.com/Habrador/Ten-Minute-Physics-Unity">Habrador/Ten-Minute-Physics-Unity</a></td><td class="num">364</td><td>MIT</td><td>2026-04-20</td><td>Simple cloth for sails, rope constraints (WP-10, WP-11)</td></tr>
+    <tr><td><a href="https://github.com/Auburn/FastNoiseLite">Auburn/FastNoiseLite</a></td><td class="num">3,616</td><td>MIT</td><td>2026-10-17</td><td>Already integrated in the base's world generator</td></tr>
+    <tr><td><a href="https://github.com/Syomus/ProceduralToolkit">Syomus/ProceduralToolkit</a></td><td class="num">2,933</td><td>MIT</td><td>2026-11-23</td><td>Procedural building and mesh helpers (WP-18)</td></tr>
+    <tr><td><a href="https://github.com/YarnSpinnerTool/YarnSpinner-Unity">YarnSpinnerTool/YarnSpinner-Unity</a></td><td class="num">863</td><td>MIT</td><td>2026-12-12</td><td>Dialogue, if chapters gain spoken scenes</td></tr>
+    <tr><td><a href="https://github.com/baba-s/awesome-unity-open-source-on-github">baba-s/awesome-unity-open-source-on-github</a></td><td class="num">4,493</td><td>Unlicense</td><td>2026-02-02</td><td>Index of 800+ open-source Unity projects, for anything not listed here</td></tr>
+  </table></div>
+</section>
+
+<section id="rejected">
+  <h2>Looked at and not used</h2>
+  <div class="wrap"><table>
+    <tr><th>Candidate</th><th>Why not</th></tr>
+    <tr><td><a href="https://github.com/sevketbinali/3D-Survival-Game-Unity">sevketbinali/3D-Survival-Game-Unity</a> (97 stars, MIT)</td><td>445 MB with 38,632 files, mostly bundled third-party art packs whose licences are not the repository's; 78 scripts; no tests</td></tr>
+    <tr><td><a href="https://github.com/miransikay/Unity-Survival-RPG">miransikay/Unity-Survival-RPG</a> (MIT)</td><td>First person, Unity 2022, 71 scripts, logic inside MonoBehaviours so nothing is testable without the editor</td></tr>
+    <tr><td><a href="https://github.com/mdpromotion/Wasteland">mdpromotion/Wasteland</a></td><td>GPL-3.0: the whole game would have to be GPL</td></tr>
+    <tr><td>shotguru913-ui/Zombie-Survival-World</td><td>Described as a full framework; the repository holds eight files and no source code. Not safe to use</td></tr>
+    <tr><td><a href="https://github.com/adammyhre/Unity-Inventory-System">adammyhre/Unity-Inventory-System</a> (284 stars)</td><td>No licence file; the base's inventory is already transactional and tested</td></tr>
+    <tr><td>Asset-store survival kits</td><td>Paid, cannot be committed to a public repository, and an agent cannot test them headlessly</td></tr>
+    <tr><td><a href="https://github.com/elevenlabs/elevenlabs-mcp">elevenlabs/elevenlabs-mcp</a></td><td>Archived. The REST endpoints are simple enough to call directly</td></tr>
+  </table></div>
+</section>
+
+<section id="terms">
+  <h2>Terms to respect</h2>
+  <div class="cols">
+    <p><strong>AFTERFALL</strong> is MIT; its notice and licence stay in the repository. Some Unity template files in it remain under the Unity Companion Licence, as its NOTICE file lists. Upstream does not accept commits carrying agent co-author trailers, so our commits are not offered back as they are.</p>
+    <p><strong>Meshy</strong> requires a paid plan to create tasks through the API or CLI, and its terms govern ownership of generated models. <strong>ElevenLabs</strong> output formats and commercial use depend on the plan. Check both accounts' current terms before shipping; the pipeline records the prompt and task for every generated file so provenance is never lost.</p>
+  </div>
+</section>
+
+</main>
+<footer>Nomad: After the Storm · built on <a href="https://github.com/Ale-Newport/AfterFall">AFTERFALL</a> (MIT) · <a href="https://github.com/MattBannVan/nomad-after-the-storm">source</a></footer>
+</body>
+</html>

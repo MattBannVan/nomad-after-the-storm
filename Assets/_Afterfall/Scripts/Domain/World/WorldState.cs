@@ -135,6 +135,7 @@ namespace Afterfall.Domain.World
         /// <summary>Areas marked in the strategic view where colonists gather resources.</summary>
         public Dictionary<EntityId, WorkZone> WorkZones { get; } = new Dictionary<EntityId, WorkZone>();
         public TechnologyState Tech { get; } = new TechnologyState();
+        public Afterfall.Domain.Story.StoryState Story { get; } = new Afterfall.Domain.Story.StoryState();
         public ExplorationState Exploration { get; }
         public ThreatState Threat { get; } = new ThreatState();
         public WeatherState Weather { get; } = new WeatherState();

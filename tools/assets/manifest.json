@@ -1,0 +1,41 @@
+{
+ "style": "stylised realism, weathered post-apocalyptic, muted earth colours, single object centred, neutral pose, game asset",
+ "models": [
+  {"id": "survivor", "name": "Survivor", "rig": true, "prompt": "a lean adult survivor in layered patched clothing, canvas backpack with a coiled rope, scarf and goggles pushed up, T-pose, full body character"},
+  {"id": "elder", "name": "Colony Elder", "rig": true, "prompt": "an elderly survivor wrapped in a wool blanket coat, walking stick, kind weathered face, T-pose, full body character"},
+  {"id": "child", "name": "Colony Child", "rig": true, "prompt": "a young child survivor in an oversized patched jacket and knitted hat, T-pose, full body character"},
+  {"id": "raider", "name": "Raider", "rig": true, "prompt": "a gaunt hostile scavenger in ragged armour made of tyre rubber and scrap, face wrapped in cloth, T-pose, full body character"},
+  {"id": "cow", "name": "Feral Cow", "rig": true, "prompt": "a rangy feral angus cow with a shaggy coat, standing, quadruped animal"},
+  {"id": "calf", "name": "Calf", "rig": true, "prompt": "a young angus calf, standing, quadruped animal"},
+  {"id": "wolf", "name": "Wolf", "rig": true, "prompt": "a large grey wolf, lean and scarred, standing alert, quadruped animal"},
+  {"id": "wasp_nest", "name": "Wasp Nest", "prompt": "a large papery grey wasp nest hanging from a short apple tree branch"},
+  {"id": "fruit_tree", "name": "Fruit Tree", "prompt": "an old gnarled apple tree with red apples, low branches"},
+  {"id": "scout_drone", "name": "Scout Drone", "prompt": "a small battered quadcopter camera drone with taped repairs and a solar panel on top"},
+  {"id": "library", "name": "Library", "prompt": "a small abandoned brick public library building, broken windows, ivy on the walls, intact roof"},
+  {"id": "warehouse", "name": "Warehouse", "prompt": "an abandoned corrugated steel warehouse with a roller door half open and faded loading bay markings"}
+ ],
+ "sfx": [
+  {"id": "wind_plains", "seconds": 20, "loop": true, "prompt": "steady wind over open grassland, distant dry grass rustle, no music"},
+  {"id": "solar_storm", "seconds": 12, "prompt": "eerie crackling aurora static building to a deep electrical hum and a power grid failing"},
+  {"id": "rain_tarp", "seconds": 20, "loop": true, "prompt": "heavy rain drumming on a tarp shelter, close perspective"},
+  {"id": "herd_cattle", "seconds": 15, "loop": true, "prompt": "a small herd of cattle grazing and lowing in a field, hooves on grass"},
+  {"id": "cow_alarm", "seconds": 3, "prompt": "an angry cow bellowing a warning, close"},
+  {"id": "wolf_howl", "seconds": 6, "prompt": "a lone wolf howling at a distance, night air"},
+  {"id": "wolf_growl", "seconds": 3, "prompt": "a wolf growling low and snapping, close"},
+  {"id": "wasp_swarm", "seconds": 8, "loop": true, "prompt": "an angry wasp swarm buzzing close around the head"},
+  {"id": "raider_call", "seconds": 3, "prompt": "a hoarse man shouting a wordless alarm call across an empty street"},
+  {"id": "water_fill", "seconds": 4, "prompt": "filling a metal canteen from a stream"},
+  {"id": "rope_knot", "seconds": 2, "prompt": "pulling a thick rope tight into a knot, fibre creak"},
+  {"id": "snare_snap", "seconds": 2, "prompt": "a wire snare trap snapping shut in undergrowth"},
+  {"id": "campfire", "seconds": 20, "loop": true, "prompt": "a small campfire crackling, occasional pop"},
+  {"id": "swim", "seconds": 6, "loop": true, "prompt": "a person swimming steadily in a calm river, splashes and breath"},
+  {"id": "objective_done", "seconds": 2, "prompt": "a soft warm two-note chime played on a wooden instrument"}
+ ],
+ "music": [
+  {"id": "theme_migration", "seconds": 90, "prompt": "sparse hopeful instrumental: horsehead fiddle, frame drum and low strings, slow walking pace, wide open plains at dawn"},
+  {"id": "theme_city", "seconds": 60, "prompt": "tense quiet instrumental ambient: detuned piano notes, distant metal resonance, empty city after a blackout"}
+ ],
+ "voice": [
+  {"id": "intro_narration", "voice_id": "", "text": "The sky burned for three nights. When the lights went out, they never came back. We lived on what the city left behind, until the city would not have us. In the library, the old books remembered another way to live."}
+ ]
+}

@@ -1,0 +1,1811 @@
+{
+ "needs": {
+  "water": {
+   "title": "Fresh water",
+   "functions": [
+    "carry_water",
+    "purify_water",
+    "boil"
+   ]
+  },
+  "protein": {
+   "title": "Protein",
+   "functions": [
+    "trap",
+    "pierce",
+    "fish",
+    "butcher",
+    "preserve"
+   ]
+  },
+  "plants": {
+   "title": "Fruit and vegetables",
+   "functions": [
+    "forage",
+    "dig",
+    "repel_insects"
+   ]
+  },
+  "shelter": {
+   "title": "Temporary shelter",
+   "functions": [
+    "cover",
+    "frame",
+    "insulate",
+    "bind"
+   ]
+  },
+  "fire": {
+   "title": "Fire and light",
+   "functions": [
+    "ignite",
+    "fuel",
+    "light"
+   ]
+  },
+  "mobility": {
+   "title": "Travel and traversal",
+   "functions": [
+    "climb",
+    "float",
+    "sail",
+    "haul",
+    "navigate"
+   ]
+  },
+  "security": {
+   "title": "Defence",
+   "functions": [
+    "strike",
+    "pierce",
+    "envenom",
+    "alarm"
+   ]
+  },
+  "making": {
+   "title": "Making and mending",
+   "functions": [
+    "cut",
+    "bind",
+    "sew",
+    "hammer",
+    "sharpen"
+   ]
+  },
+  "care": {
+   "title": "Care of young and old",
+   "functions": [
+    "nourish",
+    "heal",
+    "rest"
+   ]
+  },
+  "knowledge": {
+   "title": "Knowledge",
+   "functions": [
+    "teach",
+    "track"
+   ]
+  }
+ },
+ "functions": {
+  "carry_water": {
+   "desc": "Hold and transport drinking water"
+  },
+  "purify_water": {
+   "desc": "Make found water safe to drink"
+  },
+  "boil": {
+   "desc": "Heat water or food in a vessel",
+   "action": "boil"
+  },
+  "trap": {
+   "desc": "Catch animals without being present"
+  },
+  "pierce": {
+   "desc": "Kill or hold at a distance with a point"
+  },
+  "fish": {
+   "desc": "Take fish from water",
+   "action": "fish"
+  },
+  "butcher": {
+   "desc": "Turn a carcass into meat, hide, sinew and bone",
+   "action": "cut"
+  },
+  "preserve": {
+   "desc": "Keep food edible while travelling"
+  },
+  "forage": {
+   "desc": "Gather fruit, nuts, greens and roots"
+  },
+  "dig": {
+   "desc": "Break and move soil",
+   "action": "dig"
+  },
+  "repel_insects": {
+   "desc": "Drive off or survive stinging insects"
+  },
+  "cover": {
+   "desc": "Shed rain, wind and sun"
+  },
+  "frame": {
+   "desc": "Hold a cover up"
+  },
+  "insulate": {
+   "desc": "Keep body heat in"
+  },
+  "bind": {
+   "desc": "Tie, lash and hang"
+  },
+  "ignite": {
+   "desc": "Start a fire"
+  },
+  "fuel": {
+   "desc": "Keep a fire burning"
+  },
+  "light": {
+   "desc": "See after dark"
+  },
+  "climb": {
+   "desc": "Go up trees, cliffs and buildings"
+  },
+  "float": {
+   "desc": "Stay on top of water"
+  },
+  "sail": {
+   "desc": "Catch wind to move a float"
+  },
+  "haul": {
+   "desc": "Move more than one person can carry"
+  },
+  "navigate": {
+   "desc": "Know where you are and where the herd went"
+  },
+  "strike": {
+   "desc": "Fight at arm's length"
+  },
+  "envenom": {
+   "desc": "Add venom or irritant to a weapon or trap"
+  },
+  "alarm": {
+   "desc": "Warn the camp"
+  },
+  "cut": {
+   "desc": "Slice, carve and skin",
+   "action": "cut"
+  },
+  "sew": {
+   "desc": "Join hide and cloth",
+   "action": "sew"
+  },
+  "hammer": {
+   "desc": "Drive, pound and knap",
+   "action": "hammer"
+  },
+  "sharpen": {
+   "desc": "Restore an edge",
+   "action": "sharpen"
+  },
+  "nourish": {
+   "desc": "Food the youngest and oldest can eat"
+  },
+  "heal": {
+   "desc": "Treat wounds, stings and sickness"
+  },
+  "rest": {
+   "desc": "Sleep safely and recover stamina"
+  },
+  "teach": {
+   "desc": "Pass on how earlier peoples lived"
+  },
+  "track": {
+   "desc": "Find and follow animals"
+  }
+ },
+ "elements": [
+  {
+   "id": "cordage",
+   "functions": [
+    "bind",
+    "climb"
+   ],
+   "ancient": [
+    "plant-fibre cord",
+    "sinew",
+    "rawhide lashing",
+    "braided horsehair rope"
+   ],
+   "modern": [
+    "rope",
+    "paracord",
+    "twine",
+    "knotted bedsheets",
+    "wire"
+   ],
+   "game_items": [
+    "rope",
+    "sheet_rope",
+    "twine",
+    "wire",
+    "animal_sinew"
+   ],
+   "obtain": [
+    "ranch barns",
+    "urban warehouses",
+    "hardware stores"
+   ],
+   "hazards": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Rope",
+    "https://en.wikipedia.org/wiki/Lashing_(ropework)"
+   ],
+   "linked": [
+    "rope",
+    "sheet_rope",
+    "twine",
+    "wire",
+    "animal_sinew"
+   ]
+  },
+  {
+   "id": "water_vessel",
+   "functions": [
+    "carry_water"
+   ],
+   "ancient": [
+    "waterskin",
+    "gourd",
+    "ostrich eggshell flask",
+    "clay canteen"
+   ],
+   "modern": [
+    "canteen",
+    "plastic bottle",
+    "jerrycan"
+   ],
+   "game_items": [
+    "canteen",
+    "canteen_military",
+    "canteen_clay",
+    "water_bottle",
+    "empty_bottle",
+    "bag_water_bag_leather",
+    "jerrycan_empty"
+   ],
+   "obtain": [
+    "kitchens",
+    "camping stores",
+    "vehicles"
+   ],
+   "hazards": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Waterskin",
+    "https://en.wikipedia.org/wiki/Canteen_(bottle)"
+   ],
+   "linked": [
+    "canteen",
+    "canteen_military",
+    "canteen_clay",
+    "water_bottle",
+    "empty_bottle",
+    "bag_water_bag_leather",
+    "jerrycan_empty"
+   ]
+  },
+  {
+   "id": "water_treatment",
+   "functions": [
+    "purify_water"
+   ],
+   "ancient": [
+    "boiling with hot stones",
+    "sand and charcoal filter",
+    "settling"
+   ],
+   "modern": [
+    "purification tablets",
+    "charcoal filter",
+    "bleach drops"
+   ],
+   "game_items": [
+    "water_purification_tablets",
+    "charcoal",
+    "bleach"
+   ],
+   "obtain": [
+    "pharmacies",
+    "camping stores",
+    "campfire ash"
+   ],
+   "hazards": [
+    "standing water carries disease"
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Portable_water_purification",
+    "https://en.wikipedia.org/wiki/Water_purification"
+   ],
+   "linked": [
+    "water_purification_tablets",
+    "charcoal",
+    "bleach"
+   ]
+  },
+  {
+   "id": "cook_vessel",
+   "functions": [
+    "boil",
+    "nourish"
+   ],
+   "ancient": [
+    "clay pot",
+    "hide boiling bag",
+    "soapstone bowl"
+   ],
+   "modern": [
+    "cooking pot",
+    "kettle",
+    "tin can"
+   ],
+   "game_items": [
+    "kettle",
+    "pot_of_soup",
+    "pot_of_stew"
+   ],
+   "obtain": [
+    "kitchens",
+    "restaurants"
+   ],
+   "hazards": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Cooking_pot",
+    "https://en.wikipedia.org/wiki/Stone_boiling"
+   ],
+   "linked": [
+    "kettle",
+    "pot_of_soup",
+    "pot_of_stew"
+   ]
+  },
+  {
+   "id": "snare",
+   "functions": [
+    "trap"
+   ],
+   "ancient": [
+    "sinew snare",
+    "deadfall",
+    "pit trap"
+   ],
+   "modern": [
+    "wire snare",
+    "cage trap",
+    "box trap"
+   ],
+   "game_items": [
+    "trap_snare",
+    "trap_stick",
+    "trap_cage",
+    "trap_box",
+    "trap_crate"
+   ],
+   "obtain": [
+    "ranch barns",
+    "hunting stores",
+    "made from wire"
+   ],
+   "hazards": [
+    "predators raid set traps"
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Trapping",
+    "https://en.wikipedia.org/wiki/Snare_trap"
+   ],
+   "linked": [
+    "trap_snare",
+    "trap_stick",
+    "trap_cage",
+    "trap_box",
+    "trap_crate"
+   ]
+  },
+  {
+   "id": "spear",
+   "functions": [
+    "pierce",
+    "strike"
+   ],
+   "ancient": [
+    "fire-hardened spear",
+    "bone-tipped spear",
+    "atlatl dart"
+   ],
+   "modern": [
+    "knife lashed to a pole",
+    "garden fork spear"
+   ],
+   "game_items": [
+    "spear_crude",
+    "spear_crafted",
+    "spear_knife",
+    "spear_bone",
+    "spear_long"
+   ],
+   "obtain": [
+    "made from a branch and a knife"
+   ],
+   "hazards": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Spear",
+    "https://en.wikipedia.org/wiki/Spear-thrower"
+   ],
+   "linked": [
+    "spear_crude",
+    "spear_crafted",
+    "spear_knife",
+    "spear_bone",
+    "spear_long"
+   ]
+  },
+  {
+   "id": "fishing_gear",
+   "functions": [
+    "fish"
+   ],
+   "ancient": [
+    "bone hook and sinew line",
+    "woven fish trap",
+    "net of plant fibre"
+   ],
+   "modern": [
+    "rod and line",
+    "nylon net",
+    "steel hooks"
+   ],
+   "game_items": [
+    "fishing_rod",
+    "crafted_fishing_rod",
+    "fishing_net",
+    "fishing_hook",
+    "fishing_hook_bone",
+    "fishing_line"
+   ],
+   "obtain": [
+    "garages",
+    "sporting goods stores"
+   ],
+   "hazards": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Fishing_tackle",
+    "https://en.wikipedia.org/wiki/Fish_trap"
+   ],
+   "linked": [
+    "fishing_rod",
+    "crafted_fishing_rod",
+    "fishing_net",
+    "fishing_hook",
+    "fishing_hook_bone",
+    "fishing_line"
+   ]
+  },
+  {
+   "id": "blade",
+   "functions": [
+    "cut",
+    "butcher"
+   ],
+   "ancient": [
+    "flint knife",
+    "obsidian blade",
+    "bone knife"
+   ],
+   "modern": [
+    "hunting knife",
+    "kitchen knife",
+    "machete",
+    "utility knife"
+   ],
+   "game_items": [
+    "hunting_knife",
+    "kitchen_knife",
+    "flint_knife",
+    "machete",
+    "handiknife"
+   ],
+   "obtain": [
+    "kitchens",
+    "toolboxes",
+    "hunting stores"
+   ],
+   "hazards": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Knife",
+    "https://en.wikipedia.org/wiki/Stone_tool"
+   ],
+   "linked": [
+    "hunting_knife",
+    "kitchen_knife",
+    "flint_knife",
+    "machete",
+    "handiknife"
+   ]
+  },
+  {
+   "id": "dried_meat",
+   "functions": [
+    "preserve",
+    "nourish"
+   ],
+   "ancient": [
+    "sun-dried meat",
+    "pemmican",
+    "borts"
+   ],
+   "modern": [
+    "jerky",
+    "canned meat",
+    "salt"
+   ],
+   "game_items": [
+    "beef_jerky",
+    "canned_corned_beef",
+    "beef"
+   ],
+   "obtain": [
+    "warehouses",
+    "made over a low fire"
+   ],
+   "hazards": [
+    "spoiled meat poisons"
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Jerky",
+    "https://en.wikipedia.org/wiki/Pemmican",
+    "https://en.wikipedia.org/wiki/Borts"
+   ],
+   "linked": [
+    "beef_jerky",
+    "canned_corned_beef",
+    "beef"
+   ]
+  },
+  {
+   "id": "fruit",
+   "functions": [
+    "forage",
+    "nourish"
+   ],
+   "ancient": [
+    "wild fruit",
+    "nuts",
+    "roots and tubers"
+   ],
+   "modern": [
+    "orchard fruit",
+    "canned fruit",
+    "garden vegetables"
+   ],
+   "game_items": [
+    "apple",
+    "peach",
+    "cherry",
+    "carrots",
+    "cabbage",
+    "canned_peaches"
+   ],
+   "obtain": [
+    "orchards",
+    "abandoned gardens",
+    "warehouses"
+   ],
+   "hazards": [
+    "stinging insects nest in fruit trees",
+    "some berries are poisonous"
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Foraging",
+    "https://en.wikipedia.org/wiki/Hunter-gatherer"
+   ],
+   "linked": [
+    "apple",
+    "peach",
+    "cherry",
+    "carrots",
+    "cabbage",
+    "canned_peaches"
+   ]
+  },
+  {
+   "id": "digging_tool",
+   "functions": [
+    "dig"
+   ],
+   "ancient": [
+    "digging stick",
+    "antler pick",
+    "scapula hoe"
+   ],
+   "modern": [
+    "shovel",
+    "hand trowel"
+   ],
+   "game_items": [
+    "shovel",
+    "hand_shovel"
+   ],
+   "obtain": [
+    "garden sheds",
+    "farms"
+   ],
+   "hazards": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Digging_stick",
+    "https://en.wikipedia.org/wiki/Shovel"
+   ],
+   "linked": [
+    "shovel",
+    "hand_shovel"
+   ]
+  },
+  {
+   "id": "insect_defence",
+   "functions": [
+    "repel_insects"
+   ],
+   "ancient": [
+    "smoke from a smudge fire",
+    "mud and plant oils",
+    "covering the skin"
+   ],
+   "modern": [
+    "insect repellent",
+    "beekeeper veil",
+    "smoke bomb"
+   ],
+   "game_items": [
+    "insect_repellent",
+    "smoke_bomb"
+   ],
+   "obtain": [
+    "pharmacies",
+    "camping stores"
+   ],
+   "hazards": [
+    "stings cause poisoning and panic"
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Insect_repellent",
+    "https://en.wikipedia.org/wiki/Bee_smoker"
+   ],
+   "linked": [
+    "insect_repellent",
+    "smoke_bomb"
+   ]
+  },
+  {
+   "id": "insect_venom",
+   "functions": [
+    "envenom"
+   ],
+   "ancient": [
+    "arrow poison from beetle larvae",
+    "wasp nest thrown at attackers",
+    "poisoned darts"
+   ],
+   "modern": [
+    "venom jar",
+    "nest in a sack"
+   ],
+   "game_items": [],
+   "obtain": [
+    "fruit trees",
+    "eaves of ranch buildings"
+   ],
+   "hazards": [
+    "collecting it means approaching the nest"
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Arrow_poison",
+    "https://en.wikipedia.org/wiki/Entomological_warfare"
+   ],
+   "linked": []
+  },
+  {
+   "id": "shelter_cover",
+   "functions": [
+    "cover"
+   ],
+   "ancient": [
+    "felt (ger/yurt)",
+    "bison hide (tipi)",
+    "woven goat hair (black tent)"
+   ],
+   "modern": [
+    "tarp",
+    "tent fabric",
+    "plastic sheeting"
+   ],
+   "game_items": [
+    "tarp",
+    "tarp_piece",
+    "cow_angus_leather_fur"
+   ],
+   "obtain": [
+    "warehouses",
+    "garages",
+    "hides from the herd"
+   ],
+   "hazards": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Yurt",
+    "https://en.wikipedia.org/wiki/Tipi",
+    "https://en.wikipedia.org/wiki/Bedouin_tent"
+   ],
+   "linked": [
+    "tarp",
+    "tarp_piece",
+    "cow_angus_leather_fur"
+   ]
+  },
+  {
+   "id": "shelter_frame",
+   "functions": [
+    "frame"
+   ],
+   "ancient": [
+    "lodgepole pine poles",
+    "willow lattice (khana)",
+    "whale rib"
+   ],
+   "modern": [
+    "branches",
+    "planks",
+    "tent poles"
+   ],
+   "game_items": [
+    "tree_branch",
+    "large_branch",
+    "branch",
+    "planks",
+    "stake"
+   ],
+   "obtain": [
+    "woodland",
+    "construction sites"
+   ],
+   "hazards": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tipi",
+    "https://en.wikipedia.org/wiki/Yurt"
+   ],
+   "linked": [
+    "tree_branch",
+    "large_branch",
+    "branch",
+    "planks",
+    "stake"
+   ]
+  },
+  {
+   "id": "portable_shelter",
+   "functions": [
+    "rest",
+    "cover"
+   ],
+   "ancient": [
+    "tipi",
+    "ger",
+    "goahti",
+    "wickiup"
+   ],
+   "modern": [
+    "camping tent",
+    "improvised tarp tent",
+    "hide tent"
+   ],
+   "game_items": [
+    "camping_tent_kit",
+    "improvised_tent_kit",
+    "hide_tent",
+    "tent"
+   ],
+   "obtain": [
+    "camping stores",
+    "garages",
+    "made from hides and poles"
+   ],
+   "hazards": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tent",
+    "https://en.wikipedia.org/wiki/Goahti",
+    "https://en.wikipedia.org/wiki/Wickiup"
+   ],
+   "linked": [
+    "camping_tent_kit",
+    "improvised_tent_kit",
+    "hide_tent",
+    "tent"
+   ]
+  },
+  {
+   "id": "bedding",
+   "functions": [
+    "insulate",
+    "rest"
+   ],
+   "ancient": [
+    "bison robe",
+    "reindeer hide",
+    "felt blanket"
+   ],
+   "modern": [
+    "sleeping bag",
+    "hide sleeping bag"
+   ],
+   "game_items": [
+    "sleeping_bag",
+    "sleeping_bag_hide",
+    "sheep_leather_fur",
+    "deer_leather_fur"
+   ],
+   "obtain": [
+    "bedrooms",
+    "camping stores",
+    "hides"
+   ],
+   "hazards": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sleeping_bag",
+    "https://en.wikipedia.org/wiki/Buffalo_robe"
+   ],
+   "linked": [
+    "sleeping_bag",
+    "sleeping_bag_hide",
+    "sheep_leather_fur",
+    "deer_leather_fur"
+   ]
+  },
+  {
+   "id": "fire_starter",
+   "functions": [
+    "ignite"
+   ],
+   "ancient": [
+    "bow drill",
+    "flint and pyrite",
+    "fire plough"
+   ],
+   "modern": [
+    "lighter",
+    "matches",
+    "magnesium fire starter"
+   ],
+   "game_items": [
+    "lighter",
+    "matches",
+    "magnesium_firestarter",
+    "flint_nodule",
+    "dry_firestarter_block"
+   ],
+   "obtain": [
+    "kitchens",
+    "convenience stores",
+    "camping stores"
+   ],
+   "hazards": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Fire_making",
+    "https://en.wikipedia.org/wiki/Bow_drill"
+   ],
+   "linked": [
+    "lighter",
+    "matches",
+    "magnesium_firestarter",
+    "flint_nodule",
+    "dry_firestarter_block"
+   ]
+  },
+  {
+   "id": "fuel",
+   "functions": [
+    "fuel"
+   ],
+   "ancient": [
+    "dried dung",
+    "deadwood",
+    "animal fat"
+   ],
+   "modern": [
+    "charcoal",
+    "firewood",
+    "planks"
+   ],
+   "game_items": [
+    "charcoal",
+    "tree_branch",
+    "planks"
+   ],
+   "obtain": [
+    "woodland",
+    "pastures"
+   ],
+   "hazards": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Dry_dung_fuel",
+    "https://en.wikipedia.org/wiki/Firewood"
+   ],
+   "linked": [
+    "charcoal",
+    "tree_branch",
+    "planks"
+   ]
+  },
+  {
+   "id": "carried_light",
+   "functions": [
+    "light"
+   ],
+   "ancient": [
+    "pitch torch",
+    "tallow lamp",
+    "birch-bark torch"
+   ],
+   "modern": [
+    "hurricane lantern",
+    "torch",
+    "flashlight"
+   ],
+   "game_items": [
+    "torch",
+    "lantern_hurricane",
+    "hand_torch"
+   ],
+   "obtain": [
+    "garages",
+    "made from a branch and cloth"
+   ],
+   "hazards": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Torch",
+    "https://en.wikipedia.org/wiki/Oil_lamp"
+   ],
+   "linked": [
+    "torch",
+    "lantern_hurricane",
+    "hand_torch"
+   ]
+  },
+  {
+   "id": "float",
+   "functions": [
+    "float"
+   ],
+   "ancient": [
+    "inflated hide float",
+    "reed bundle",
+    "dugout log",
+    "coracle"
+   ],
+   "modern": [
+    "sealed drum",
+    "inner tube",
+    "empty jerrycans",
+    "wooden barrel"
+   ],
+   "game_items": [
+    "steel_drum",
+    "wooden_barrel",
+    "jerrycan_empty",
+    "old_tire"
+   ],
+   "obtain": [
+    "warehouses",
+    "ranches",
+    "garages"
+   ],
+   "hazards": [
+    "currents and cold water drain stamina"
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Raft",
+    "https://en.wikipedia.org/wiki/Coracle",
+    "https://en.wikipedia.org/wiki/Inflatable_boat"
+   ],
+   "linked": [
+    "steel_drum",
+    "wooden_barrel",
+    "jerrycan_empty",
+    "old_tire"
+   ]
+  },
+  {
+   "id": "sail",
+   "functions": [
+    "sail"
+   ],
+   "ancient": [
+    "woven mat sail",
+    "hide sail"
+   ],
+   "modern": [
+    "tarp sail",
+    "bedsheet sail"
+   ],
+   "game_items": [
+    "tarp"
+   ],
+   "obtain": [
+    "warehouses"
+   ],
+   "hazards": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sail"
+   ],
+   "linked": [
+    "tarp"
+   ]
+  },
+  {
+   "id": "paddle",
+   "functions": [
+    "float"
+   ],
+   "ancient": [
+    "carved paddle",
+    "pole"
+   ],
+   "modern": [
+    "canoe paddle",
+    "plank"
+   ],
+   "game_items": [
+    "canoe_paddle",
+    "planks"
+   ],
+   "obtain": [
+    "boathouses",
+    "garages"
+   ],
+   "hazards": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Paddle",
+    "https://en.wikipedia.org/wiki/Punt_(boat)"
+   ],
+   "linked": [
+    "canoe_paddle",
+    "planks"
+   ]
+  },
+  {
+   "id": "drag_frame",
+   "functions": [
+    "haul"
+   ],
+   "ancient": [
+    "travois",
+    "sledge",
+    "pack saddle",
+    "pulk"
+   ],
+   "modern": [
+    "hand cart",
+    "wheelbarrow",
+    "poles and a tarp"
+   ],
+   "game_items": [],
+   "obtain": [
+    "ranches",
+    "garden centres",
+    "made from poles and rope"
+   ],
+   "hazards": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Travois",
+    "https://en.wikipedia.org/wiki/Sled",
+    "https://en.wikipedia.org/wiki/Pulk"
+   ],
+   "linked": []
+  },
+  {
+   "id": "wayfinding",
+   "functions": [
+    "navigate",
+    "track"
+   ],
+   "ancient": [
+    "stars and sun",
+    "cairns",
+    "herd trails",
+    "message sticks"
+   ],
+   "modern": [
+    "compass",
+    "map",
+    "binoculars"
+   ],
+   "game_items": [
+    "compass_directional",
+    "book_tracking"
+   ],
+   "obtain": [
+    "camping stores",
+    "vehicles",
+    "library"
+   ],
+   "hazards": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Compass",
+    "https://en.wikipedia.org/wiki/Wayfinding",
+    "https://en.wikipedia.org/wiki/Animal_track"
+   ],
+   "linked": [
+    "compass_directional",
+    "book_tracking"
+   ]
+  },
+  {
+   "id": "signal",
+   "functions": [
+    "alarm"
+   ],
+   "ancient": [
+    "bone whistle",
+    "horn",
+    "drum"
+   ],
+   "modern": [
+    "whistle",
+    "bell",
+    "tin cans on a line"
+   ],
+   "game_items": [
+    "whistle",
+    "whistle_bone",
+    "bell"
+   ],
+   "obtain": [
+    "schools",
+    "sports stores"
+   ],
+   "hazards": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Whistle",
+    "https://en.wikipedia.org/wiki/Signalling_horn"
+   ],
+   "linked": [
+    "whistle",
+    "whistle_bone",
+    "bell"
+   ]
+  },
+  {
+   "id": "needlework",
+   "functions": [
+    "sew"
+   ],
+   "ancient": [
+    "bone needle and sinew thread",
+    "bone awl"
+   ],
+   "modern": [
+    "steel needle and thread",
+    "awl"
+   ],
+   "game_items": [
+    "needle",
+    "needle_bone",
+    "thread",
+    "thread_sinew",
+    "awl",
+    "awl_bone"
+   ],
+   "obtain": [
+    "bedrooms",
+    "made from bone"
+   ],
+   "hazards": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sewing_needle",
+    "https://en.wikipedia.org/wiki/Stitching_awl"
+   ],
+   "linked": [
+    "needle",
+    "needle_bone",
+    "thread",
+    "thread_sinew",
+    "awl",
+    "awl_bone"
+   ]
+  },
+  {
+   "id": "hammerstone",
+   "functions": [
+    "hammer"
+   ],
+   "ancient": [
+    "hammerstone",
+    "antler billet",
+    "wooden maul"
+   ],
+   "modern": [
+    "claw hammer",
+    "club hammer"
+   ],
+   "game_items": [],
+   "obtain": [
+    "toolboxes",
+    "garages"
+   ],
+   "hazards": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Hammerstone",
+    "https://en.wikipedia.org/wiki/Hammer"
+   ],
+   "linked": []
+  },
+  {
+   "id": "whetstone",
+   "functions": [
+    "sharpen"
+   ],
+   "ancient": [
+    "sandstone slab",
+    "river cobble"
+   ],
+   "modern": [
+    "whetstone",
+    "file"
+   ],
+   "game_items": [
+    "whetstone",
+    "crude_whetstone"
+   ],
+   "obtain": [
+    "toolboxes",
+    "river beds"
+   ],
+   "hazards": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sharpening_stone"
+   ],
+   "linked": [
+    "whetstone",
+    "crude_whetstone"
+   ]
+  },
+  {
+   "id": "medicine",
+   "functions": [
+    "heal"
+   ],
+   "ancient": [
+    "willow bark",
+    "honey dressing",
+    "plant poultice",
+    "splints"
+   ],
+   "modern": [
+    "bandage",
+    "antibiotics",
+    "splint",
+    "honey"
+   ],
+   "game_items": [
+    "bandage",
+    "antibiotics",
+    "splint",
+    "honey"
+   ],
+   "obtain": [
+    "pharmacies",
+    "clinics",
+    "beehives"
+   ],
+   "hazards": [
+    "infection without clean dressings"
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Traditional_medicine",
+    "https://en.wikipedia.org/wiki/Poultice"
+   ],
+   "linked": [
+    "bandage",
+    "antibiotics",
+    "splint",
+    "honey"
+   ]
+  },
+  {
+   "id": "soft_food",
+   "functions": [
+    "nourish"
+   ],
+   "ancient": [
+    "bone broth",
+    "milk",
+    "pre-chewed and pounded food",
+    "porridge"
+   ],
+   "modern": [
+    "soup",
+    "stew",
+    "powdered milk",
+    "canned milk"
+   ],
+   "game_items": [
+    "soup_bowl",
+    "stew_bowl",
+    "pot_of_soup",
+    "canned_milk",
+    "animal_milk_powder",
+    "milk"
+   ],
+   "obtain": [
+    "kitchens",
+    "warehouses",
+    "the herd"
+   ],
+   "hazards": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Broth",
+    "https://en.wikipedia.org/wiki/Weaning",
+    "https://en.wikipedia.org/wiki/Pastoralism"
+   ],
+   "linked": [
+    "soup_bowl",
+    "stew_bowl",
+    "pot_of_soup",
+    "canned_milk",
+    "animal_milk_powder",
+    "milk"
+   ]
+  },
+  {
+   "id": "herd",
+   "functions": [
+    "nourish",
+    "track"
+   ],
+   "ancient": [
+    "following reindeer, bison or cattle",
+    "seasonal transhumance",
+    "corral traps and drive lanes"
+   ],
+   "modern": [
+    "following feral cattle",
+    "rope corral",
+    "leash"
+   ],
+   "game_items": [
+    "leash",
+    "animal_feed_bag",
+    "beef",
+    "milk"
+   ],
+   "obtain": [
+    "pastures",
+    "ranches"
+   ],
+   "hazards": [
+    "adults defend their young"
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nomadic_pastoralism",
+    "https://en.wikipedia.org/wiki/Transhumance",
+    "https://en.wikipedia.org/wiki/Buffalo_jump"
+   ],
+   "linked": [
+    "leash",
+    "animal_feed_bag",
+    "beef",
+    "milk"
+   ]
+  },
+  {
+   "id": "library_books",
+   "functions": [
+    "teach"
+   ],
+   "ancient": [
+    "oral tradition",
+    "elders' stories",
+    "rock art"
+   ],
+   "modern": [
+    "library books",
+    "manuals"
+   ],
+   "game_items": [
+    "book_trapping",
+    "book_fishing",
+    "book_foraging",
+    "book_husbandry",
+    "book_tracking",
+    "book_first_aid",
+    "book_cooking"
+   ],
+   "obtain": [
+    "the library",
+    "bookshops",
+    "schools"
+   ],
+   "hazards": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nomad",
+    "https://en.wikipedia.org/wiki/Hunter-gatherer",
+    "https://en.wikipedia.org/wiki/Library"
+   ],
+   "linked": [
+    "book_trapping",
+    "book_fishing",
+    "book_foraging",
+    "book_husbandry",
+    "book_tracking",
+    "book_first_aid",
+    "book_cooking"
+   ]
+  }
+ ],
+ "assemblies": [
+  {
+   "id": "hide_tent",
+   "name": "Hide Tent",
+   "output": "hide_tent",
+   "requires": {
+    "shelter_cover:cow_angus_leather_fur": 4,
+    "shelter_frame:large_branch": 6,
+    "cordage": 2
+   },
+   "tools": [
+    "cut",
+    "sew"
+   ],
+   "chapter": 4,
+   "ancient": "tipi",
+   "station": "",
+   "duration": 20,
+   "category": "Nomad",
+   "asset_prompt": "a small conical hide tent on wooden poles, weathered, post-apocalyptic nomad camp, game asset",
+   "origin": "seed",
+   "inputs": [
+    "cow_angus_leather_fur:4",
+    "large_branch:6",
+    "rope:2"
+   ],
+   "unresolved": [],
+   "status": "recipe"
+  },
+  {
+   "id": "torch",
+   "name": "Torch",
+   "output": "torch",
+   "requires": {
+    "shelter_frame:tree_branch": 1,
+    "cordage:twine": 1,
+    "fuel:charcoal": 1
+   },
+   "tools": [],
+   "chapter": 3,
+   "ancient": "pitch torch",
+   "station": "",
+   "duration": 8,
+   "category": "Nomad",
+   "asset_prompt": "a hand-made torch, branch wrapped in cloth and twine, game asset",
+   "origin": "seed",
+   "inputs": [
+    "tree_branch:1",
+    "twine:1",
+    "charcoal:1"
+   ],
+   "unresolved": [],
+   "status": "recipe"
+  },
+  {
+   "id": "crude_spear",
+   "name": "Crude Spear",
+   "output": "spear_crude",
+   "requires": {
+    "shelter_frame:large_branch": 1
+   },
+   "tools": [
+    "cut"
+   ],
+   "chapter": 3,
+   "ancient": "fire-hardened spear",
+   "station": "",
+   "duration": 12,
+   "category": "Nomad",
+   "asset_prompt": "a rough wooden spear with a carved point, game asset",
+   "origin": "seed",
+   "inputs": [
+    "large_branch:1"
+   ],
+   "unresolved": [],
+   "status": "recipe"
+  },
+  {
+   "id": "jerky",
+   "name": "Dried Meat",
+   "output": "beef_jerky",
+   "requires": {
+    "dried_meat:beef": 1
+   },
+   "tools": [
+    "cut"
+   ],
+   "chapter": 5,
+   "ancient": "borts / pemmican",
+   "station": "campfire",
+   "duration": 40,
+   "category": "Nomad",
+   "asset_prompt": "strips of dried meat on a wooden rack, game asset",
+   "origin": "seed",
+   "inputs": [
+    "beef:1"
+   ],
+   "unresolved": [],
+   "status": "recipe"
+  },
+  {
+   "id": "hide_sleeping_bag",
+   "name": "Hide Sleeping Bag",
+   "output": "sleeping_bag_hide",
+   "requires": {
+    "bedding:sheep_leather_fur": 2,
+    "needlework:thread_sinew": 2
+   },
+   "tools": [
+    "sew"
+   ],
+   "chapter": 4,
+   "ancient": "buffalo robe",
+   "station": "",
+   "duration": 30,
+   "category": "Nomad",
+   "asset_prompt": "a rolled sleeping bag sewn from animal hide, game asset",
+   "origin": "seed",
+   "inputs": [
+    "sheep_leather_fur:2",
+    "thread_sinew:2"
+   ],
+   "unresolved": [],
+   "status": "recipe"
+  },
+  {
+   "id": "raft",
+   "name": "Lashed Raft",
+   "output": "nomad_raft",
+   "requires": {
+    "float": 4,
+    "shelter_frame:planks": 6,
+    "cordage": 4
+   },
+   "tools": [
+    "cut"
+   ],
+   "chapter": 5,
+   "ancient": "reed and hide-float rafts",
+   "station": "",
+   "duration": 60,
+   "category": "Nomad",
+   "asset_prompt": "a makeshift raft of blue plastic drums and planks lashed with rope, game asset",
+   "origin": "seed",
+   "inputs": [
+    "steel_drum:4",
+    "planks:6",
+    "rope:4"
+   ],
+   "unresolved": [],
+   "status": "needs_item"
+  },
+  {
+   "id": "sail_raft",
+   "name": "Sail Raft",
+   "output": "nomad_sail_raft",
+   "requires": {
+    "float": 4,
+    "shelter_frame:planks": 8,
+    "cordage": 6,
+    "sail": 2
+   },
+   "tools": [
+    "cut",
+    "sew"
+   ],
+   "chapter": 6,
+   "ancient": "mat-sail rafts",
+   "station": "",
+   "duration": 90,
+   "category": "Nomad",
+   "asset_prompt": "a makeshift raft with a tarp sail on a pole mast, drums and planks, game asset",
+   "origin": "seed",
+   "inputs": [
+    "steel_drum:4",
+    "planks:8",
+    "rope:6",
+    "tarp:2"
+   ],
+   "unresolved": [],
+   "status": "needs_item"
+  },
+  {
+   "id": "travois",
+   "name": "Travois",
+   "output": "nomad_travois",
+   "requires": {
+    "shelter_frame:large_branch": 2,
+    "cordage": 2,
+    "shelter_cover:tarp": 1
+   },
+   "tools": [
+    "cut"
+   ],
+   "chapter": 5,
+   "ancient": "travois",
+   "station": "",
+   "duration": 30,
+   "category": "Nomad",
+   "asset_prompt": "a travois drag sled of two long poles with a tarp bed lashed between, game asset",
+   "origin": "seed",
+   "inputs": [
+    "large_branch:2",
+    "rope:2",
+    "tarp:1"
+   ],
+   "unresolved": [],
+   "status": "needs_item"
+  },
+  {
+   "id": "climbing_line",
+   "name": "Climbing Line",
+   "output": "nomad_climbing_line",
+   "requires": {
+    "cordage:rope": 2,
+    "shelter_frame:stake": 1
+   },
+   "tools": [],
+   "chapter": 3,
+   "ancient": "knotted rope and grapnel",
+   "station": "",
+   "duration": 15,
+   "category": "Nomad",
+   "asset_prompt": "a coil of knotted climbing rope with an improvised steel hook, game asset",
+   "origin": "seed",
+   "inputs": [
+    "rope:2",
+    "stake:1"
+   ],
+   "unresolved": [],
+   "status": "needs_item"
+  },
+  {
+   "id": "venom_jar",
+   "name": "Venom Jar",
+   "output": "nomad_venom_jar",
+   "requires": {
+    "insect_venom": 1,
+    "water_vessel:empty_bottle": 1
+   },
+   "tools": [],
+   "chapter": 5,
+   "ancient": "arrow poison",
+   "station": "",
+   "duration": 10,
+   "category": "Nomad",
+   "asset_prompt": "a glass jar holding a papery wasp nest, sealed with cloth, game asset",
+   "origin": "seed",
+   "inputs": [
+    "empty_bottle:1"
+   ],
+   "unresolved": [
+    "insect_venom"
+   ],
+   "status": "needs_item"
+  },
+  {
+   "id": "venom_spear",
+   "name": "Venom Spear",
+   "output": "nomad_venom_spear",
+   "requires": {
+    "spear:spear_crafted": 1,
+    "insect_venom": 1
+   },
+   "tools": [],
+   "chapter": 6,
+   "ancient": "poisoned spear",
+   "station": "",
+   "duration": 10,
+   "category": "Nomad",
+   "asset_prompt": "a wooden spear with a dark stained tip bound in cord, game asset",
+   "origin": "seed",
+   "inputs": [
+    "spear_crafted:1"
+   ],
+   "unresolved": [
+    "insect_venom"
+   ],
+   "status": "needs_item"
+  },
+  {
+   "id": "smudge_pot",
+   "name": "Smudge Pot",
+   "output": "nomad_smudge_pot",
+   "requires": {
+    "cook_vessel:kettle": 1,
+    "fuel:charcoal": 2
+   },
+   "tools": [],
+   "chapter": 4,
+   "ancient": "smudge fire",
+   "station": "",
+   "duration": 10,
+   "category": "Nomad",
+   "asset_prompt": "an old metal can with smoke holes hanging from a wire handle, smouldering, game asset",
+   "origin": "seed",
+   "inputs": [
+    "kettle:1",
+    "charcoal:2"
+   ],
+   "unresolved": [],
+   "status": "needs_item"
+  },
+  {
+   "id": "rope_corral",
+   "name": "Rope Corral",
+   "output": "nomad_rope_corral",
+   "requires": {
+    "cordage:rope": 6,
+    "shelter_frame:stake": 8
+   },
+   "tools": [
+    "hammer"
+   ],
+   "chapter": 5,
+   "ancient": "corral trap and drive lanes",
+   "station": "",
+   "duration": 60,
+   "category": "Nomad",
+   "asset_prompt": "a small livestock corral of wooden stakes and three strands of rope, game asset",
+   "origin": "seed",
+   "inputs": [
+    "rope:6",
+    "stake:8"
+   ],
+   "unresolved": [],
+   "status": "needs_item"
+  },
+  {
+   "id": "alarm_line",
+   "name": "Alarm Line",
+   "output": "nomad_alarm_line",
+   "requires": {
+    "cordage:twine": 2,
+    "signal:bell": 1
+   },
+   "tools": [],
+   "chapter": 4,
+   "ancient": "rattle line",
+   "station": "",
+   "duration": 10,
+   "category": "Nomad",
+   "asset_prompt": "tin cans and a small bell strung on twine between two stakes, game asset",
+   "origin": "seed",
+   "inputs": [
+    "twine:2",
+    "bell:1"
+   ],
+   "unresolved": [],
+   "status": "needs_item"
+  }
+ ],
+ "verified_sources": [],
+ "gaps": {
+  "sections": [
+   "insect_venom.game_items",
+   "drag_frame.game_items",
+   "hammerstone.game_items"
+  ],
+  "functions_without_element": []
+ },
+ "problems": []
+}

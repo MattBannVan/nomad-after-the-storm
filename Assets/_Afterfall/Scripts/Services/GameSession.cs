@@ -44,11 +44,14 @@ namespace Afterfall.Services
             ItemClock.Now = World.Clock.GameHours;
 
             Tech = new TechnologyService(Content.Techs, World.Tech, Events);
+            Story = new Afterfall.Domain.Story.StoryService(Content.Story, World.Story, World.Tech, Events);
+            Tech.Recorded = Story.Evaluate;
             Construction = new ConstructionService(World, Content, Events, Tech);
             Power = new PowerSystem(World, Content, Events);
             Machines = new MachineSystem(World, Content, Events, Tech);
             Zombies = new ZombieSystem(World, Content, Events);
             Threats = new ThreatDirector(World, Content, Events, Zombies);
+            Threats.Difficulty = () => Story.Difficulty;
             Colony = new ColonySystem(World, Content, Events, Construction);
             Colony.SettlementPowered = SettlementPowered;
             City = new CityInteriors(this);
@@ -131,6 +134,9 @@ namespace Afterfall.Services
         public TickScheduler Scheduler { get; }
         public DeterministicRandom Rng { get; }
         public TechnologyService Tech { get; }
+
+        /// <summary>The story: the active chapter, its objectives and their progress.</summary>
+        public Afterfall.Domain.Story.StoryService Story { get; }
         public ConstructionService Construction { get; }
 
         /// <summary>Found devices thrown or set down, their fuses, sensors and what they do when they go off.</summary>
@@ -191,6 +197,8 @@ namespace Afterfall.Services
         {
             if (Paused || dt <= 0) return;
             dt = Math.Min(dt, 0.25); // a long frame hitch must not fast-forward the world
+            // A save from before the story opens its first chapter here and catches up on work already done.
+            if (!World.Story.Announced && !Story.Completed) Story.Evaluate();
             Streaming.Update(dt);
             World.Clock.Advance(dt);
             ItemClock.Now = World.Clock.GameHours;

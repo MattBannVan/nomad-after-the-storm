@@ -56,6 +56,8 @@ AFTERFALL is **simulation-first**: the game is a deterministic C# simulation tha
 
 Power runs before machines in each tick, so machines see this tick's allocation.
 
+**Story.** `StoryService` is not ticked: `TechnologyService.Record` calls it after every recorded activity, so objectives are judged on the same saved counters as technologies. `StoryState` (saved) holds the active chapter index and whether its opening was announced; a save from before the story opens chapter one on the first update and catches up. The active chapter's `difficulty` scales `ThreatDirector.TargetPopulation`.
+
 **Weather and climate.** `WeatherState` (saved) holds the current and previous front, the next one (rolled in advance so it can be foretold), the scheduled cold snap and the warnings already given. `WeatherReadout.Of(world)` derives cloud, rain, storm, cold-snap intensity and the outdoor temperature from it and the clock; nothing derived is stored. `Climate.At` adds shelter (a finished roof overhead or the inside of a valley building: +10 °C, no rain or wind) and the strongest heat source (a lit campfire, or a furnace while it burns). Rain and storms shorten the infected's sight and hearing.
 
 **Broken components.** A machine, generator, battery, lamp or pole at or below 30 % health is broken (`BuildingDefinition.IsBroken`): it leaves its grid (the topology is rebuilt when a component breaks or is repaired) and reports "Broken — repair it with a hammer". A lightning strike takes half a structure's health, so the second one breaks it; lightning never destroys a structure. A machine requests power for the next tick, which can cause a single-tick "Starting…" state.

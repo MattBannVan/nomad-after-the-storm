@@ -1,0 +1,81 @@
+[
+ {
+  "id": "nomad_hide_tent",
+  "name": "Hide Tent",
+  "inputs": [
+   "cow_angus_leather_fur:4",
+   "large_branch:6",
+   "rope:2"
+  ],
+  "outputs": [
+   "hide_tent:1"
+  ],
+  "tools": [
+   "cut",
+   "sew"
+  ],
+  "duration": 20.0,
+  "category": "Nomad"
+ },
+ {
+  "id": "nomad_torch",
+  "name": "Torch",
+  "inputs": [
+   "tree_branch:1",
+   "twine:1",
+   "charcoal:1"
+  ],
+  "outputs": [
+   "torch:1"
+  ],
+  "duration": 8.0,
+  "category": "Nomad"
+ },
+ {
+  "id": "nomad_crude_spear",
+  "name": "Crude Spear",
+  "inputs": [
+   "large_branch:1"
+  ],
+  "outputs": [
+   "spear_crude:1"
+  ],
+  "tools": [
+   "cut"
+  ],
+  "duration": 12.0,
+  "category": "Nomad"
+ },
+ {
+  "id": "nomad_jerky",
+  "name": "Dried Meat",
+  "inputs": [
+   "beef:1"
+  ],
+  "outputs": [
+   "beef_jerky:1"
+  ],
+  "station": "campfire",
+  "tools": [
+   "cut"
+  ],
+  "duration": 40.0,
+  "category": "Nomad"
+ },
+ {
+  "id": "nomad_hide_sleeping_bag",
+  "name": "Hide Sleeping Bag",
+  "inputs": [
+   "sheep_leather_fur:2",
+   "thread_sinew:2"
+  ],
+  "outputs": [
+   "sleeping_bag_hide:1"
+  ],
+  "tools": [
+   "sew"
+  ],
+  "duration": 30.0,
+  "category": "Nomad"
+ }
+]

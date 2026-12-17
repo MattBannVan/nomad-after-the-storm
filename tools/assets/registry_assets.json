@@ -1,0 +1,87 @@
+[
+ {
+  "id": "nomad_raft",
+  "kind": "model",
+  "name": "Lashed Raft",
+  "prompt": "a makeshift raft of blue plastic drums and planks lashed with rope, game asset",
+  "reason": "needs_item",
+  "assembly": "raft",
+  "blocked_by": []
+ },
+ {
+  "id": "nomad_sail_raft",
+  "kind": "model",
+  "name": "Sail Raft",
+  "prompt": "a makeshift raft with a tarp sail on a pole mast, drums and planks, game asset",
+  "reason": "needs_item",
+  "assembly": "sail_raft",
+  "blocked_by": []
+ },
+ {
+  "id": "nomad_travois",
+  "kind": "model",
+  "name": "Travois",
+  "prompt": "a travois drag sled of two long poles with a tarp bed lashed between, game asset",
+  "reason": "needs_item",
+  "assembly": "travois",
+  "blocked_by": []
+ },
+ {
+  "id": "nomad_climbing_line",
+  "kind": "model",
+  "name": "Climbing Line",
+  "prompt": "a coil of knotted climbing rope with an improvised steel hook, game asset",
+  "reason": "needs_item",
+  "assembly": "climbing_line",
+  "blocked_by": []
+ },
+ {
+  "id": "nomad_venom_jar",
+  "kind": "model",
+  "name": "Venom Jar",
+  "prompt": "a glass jar holding a papery wasp nest, sealed with cloth, game asset",
+  "reason": "needs_item",
+  "assembly": "venom_jar",
+  "blocked_by": [
+   "insect_venom"
+  ]
+ },
+ {
+  "id": "nomad_venom_spear",
+  "kind": "model",
+  "name": "Venom Spear",
+  "prompt": "a wooden spear with a dark stained tip bound in cord, game asset",
+  "reason": "needs_item",
+  "assembly": "venom_spear",
+  "blocked_by": [
+   "insect_venom"
+  ]
+ },
+ {
+  "id": "nomad_smudge_pot",
+  "kind": "model",
+  "name": "Smudge Pot",
+  "prompt": "an old metal can with smoke holes hanging from a wire handle, smouldering, game asset",
+  "reason": "needs_item",
+  "assembly": "smudge_pot",
+  "blocked_by": []
+ },
+ {
+  "id": "nomad_rope_corral",
+  "kind": "model",
+  "name": "Rope Corral",
+  "prompt": "a small livestock corral of wooden stakes and three strands of rope, game asset",
+  "reason": "needs_item",
+  "assembly": "rope_corral",
+  "blocked_by": []
+ },
+ {
+  "id": "nomad_alarm_line",
+  "kind": "model",
+  "name": "Alarm Line",
+  "prompt": "tin cans and a small bell strung on twine between two stakes, game asset",
+  "reason": "needs_item",
+  "assembly": "alarm_line",
+  "blocked_by": []
+ }
+]

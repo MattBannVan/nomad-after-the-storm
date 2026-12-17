@@ -1,3 +1,32 @@
+<h1 align="center">Nomad: After the Storm</h1>
+
+<p align="center"><b>Solar storms took the grid. The city fed us for a while. This is a third-person survival game about learning to live as nomads did: follow the herd, carry your shelter, and feed the youngest and the oldest.</b></p>
+
+<p align="center">
+  <a href="https://mattbannvan.github.io/nomad-after-the-storm/">Vision</a> ·
+  <a href="https://mattbannvan.github.io/nomad-after-the-storm/reuse.html">What we reuse</a> ·
+  <a href="https://mattbannvan.github.io/nomad-after-the-storm/plan.html">Plan</a> ·
+  <a href="AGENTS.md">Working on it</a>
+</p>
+
+**Status: a fork with the first pieces in place, not yet a playable Nomad.** The simulation, world, items, crafting, colonists and saves come from [AFTERFALL](https://github.com/Ale-Newport/AfterFall) (MIT), whose own README follows below unchanged. On top of it this repository adds a six-chapter story in the simulation, a registry that maps what historical nomads used onto modern game items, an asset pipeline for Meshy and ElevenLabs that has not generated anything yet, and a queue of 23 work packages for Copilot, Claude and Grok, one of which is done. No Unity build of the fork has been made.
+
+```bash
+./bootstrap.sh                 # agent harness, Unity build, asset library, tests
+./bootstrap.sh --only tests --tests quick
+```
+
+| Stage | Script | Does |
+|---|---|---|
+| Agent harness | `scripts/setup/10-agent-harness.sh` | Checks tools and credentials, validates the work-package queue, lists what each agent can start |
+| Unity build | `scripts/setup/20-unity-build.sh` | In-editor tests and a player build; skipped without a licensed Unity 6000.3.28f1 |
+| Asset library | `scripts/setup/30-asset-library.sh` | Rebuilds the registry, emits recipes and the asset list, prints the Meshy and ElevenLabs plan; spends nothing |
+| Testing | `scripts/setup/40-testing.sh` | Tooling tests, `.meta` check, headless simulation tests (`quick`, `fast` or `full`) |
+
+---
+
+<p align="center"><i>Upstream README (AFTERFALL)</i></p>
+
 <p align="center">
   <img src="docs/media/afterfall-demo.gif" alt="AFTERFALL gameplay: the start camp, placing a foundation, a settlement with a recruited colonist and crops, the strategic view, a pump outpost by the lake, infected attacking, power shedding at night and the base after dark" width="720">
 </p>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nomad: After the Storm — the plan</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a class="brand" href="index.html">Nomad</a>
+  <a href="index.html">Vision</a>
+  <a href="reuse.html">What we reuse</a>
+  <a class="here" href="plan.html">Plan</a>
+  <a href="https://github.com/MattBannVan/nomad-after-the-storm">Repository</a>
+</nav>
+
+<header class="hero">
+  <div class="kicker">Build plan</div>
+  <h1>Twenty-three packages, <em>three agents</em></h1>
+  <p>How Claude, Copilot and Grok carry the game from a fork to a Unity build, and how the plan was cut down to this.</p>
+</header>
+
+<main>
+
+<section id="shape">
+  <h2>The shape of the plan</h2>
+  <div class="grid">
+    <div class="card"><h3>1. Fork a working game</h3><p>Start from AFTERFALL: a tested simulation with world, items, crafting, colonists, weather and saves. See <a href="reuse.html">what we reuse</a>.</p></div>
+    <div class="card"><h3>2. Put rules in the simulation</h3><p>Every game rule is plain C# that runs and is tested without Unity. Most of the work never needs the editor.</p></div>
+    <div class="card"><h3>3. Make content data</h3><p>The registry maps the vision onto 3,506 existing items. Only nine objects have to be created.</p></div>
+    <div class="card"><h3>4. One package, one agent, one folder</h3><p>Each package has a goal, a scope and a test list. Packages for different agents touch different folders and run at the same time.</p></div>
+  </div>
+</section>
+
+<section id="agents">
+  <h2>Who does what</h2>
+  <div class="wrap"><table>
+    <tr><th>Agent</th><th>Takes</th><th>Why</th><th>Checked by</th></tr>
+    <tr><td><strong>GitHub Copilot coding agent</strong></td><td>Simulation and content packages</td><td>Works from an issue to a pull request on GitHub's machines. The simulation needs no Unity, so nothing of yours has to be running</td><td>Continuous integration: the full headless suite, formatting, warnings as errors, on Linux, Windows and macOS</td></tr>
+    <tr><td><strong>Claude Code</strong> with Unity and Unity MCP</td><td>Presentation packages: camera, controller, HUD, model and audio import, the scripted playthrough</td><td>These need the editor open: reading its console, running PlayMode tests, looking at the result</td><td>In-editor tests and the scripted tour on the machine that has Unity</td></tr>
+    <tr><td><strong>Grok</strong> with live search</td><td>Registry research; review of merged work</td><td>Answers the registry's questions from pages it opens. As a reviewer it does not share the author's blind spots</td><td>The registry rejects malformed findings and verifies sources</td></tr>
+  </table></div>
+</section>
+
+<section id="prompts">
+  <h2>The prompt</h2>
+  <div class="cols">
+    <p>Every package is handed over with the same template, filled from the queue by <code>python3 scripts/agents/backlog.py prompt WP-05</code>. Its parts, and what each is for:</p>
+  </div>
+  <div class="wrap"><table>
+    <tr><th>Part</th><th>What it prevents</th></tr>
+    <tr><td>Goal: three or four sentences, each a rule the game must obey</td><td>Vague acceptance. Each sentence becomes one test</td></tr>
+    <tr><td>Scope: a list of folders</td><td>Merge conflicts between agents working at once, and wandering edits</td></tr>
+    <tr><td>"Find the nearest existing system and copy its shape"</td><td>An hour of reading 441 scripts, and a second way of doing something the base already does</td></tr>
+    <tr><td>Tests first, deterministic, in the headless suite</td><td>Work that only a person in the editor can verify</td></tr>
+    <tr><td>Quick tier while working, fast tier before finishing</td><td>Waiting 13 minutes per attempt</td></tr>
+    <tr><td>"List what you left out and what a person must check in Unity"</td><td>Reviews that have to rediscover the gaps</td></tr>
+  </table></div>
+</section>
+
+<section id="packages">
+  <h2>The packages</h2>
+  <p class="lead">Generated from <code>agents/backlog.json</code>. A package can start when everything it depends on is done.</p>
+  <!--PACKAGES-->
+  <div class="wrap"><table>
+  <tr><th>Id</th><th>Package</th><th>Agent</th><th>Layer</th><th>After</th><th>State</th></tr>
+  <tr><td>WP-01</td><td><strong>Storyline objectives in the simulation</strong><br>Six data-driven chapters (story.json) whose objectives complete on simulation triggers, advance in order, raise a difficulty value and survive save and load.</td><td>copilot</td><td>sim</td><td></td><td><span class="tag yes">done</span></td></tr>
+  <tr><td>WP-02</td><td><strong>Objective tracker and chapter cards in the HUD</strong><br>Show the active chapter and its objectives with progress on the HUD, a full-screen card when a chapter starts, and a journal page listing finished chapters. UI Toolkit in code (ADR-0006), mouse, keyboard and gamepad.</td><td>claude</td><td>presentation</td><td>WP-01</td><td><span class="tag no">ready</span></td></tr>
+  <tr><td>WP-03</td><td><strong>Opening drone shot</strong><br>A new game opens on a high drone view of the ruined city that descends and settles into the third-person follow camera behind the survivor; skippable; the scout drone can be recalled later as the strategic camera.</td><td>claude</td><td>presentation</td><td></td><td><span class="tag no">ready</span></td></tr>
+  <tr><td>WP-04</td><td><strong>Xbox controller support</strong><br>Every on-foot, vehicle, building and menu action in docs/CONTROLS.md has an Xbox gamepad binding through the Input System, with rebinding, glyph prompts that follow the last device used, and stick navigation of every panel.</td><td>claude</td><td>presentation</td><td></td><td><span class="tag no">ready</span></td></tr>
+  <tr><td>WP-05</td><td><strong>Herds that graze, migrate and defend their young</strong><br>Wild cattle herds with a daily routine (water at dawn, graze, shade, bed down) and a seasonal migration route. Adults form up and charge anything that comes within reach of a calf; a calf separated from the herd can be driven into a rope corral or snared. Herd state is saved and deterministic.</td><td>copilot</td><td>sim</td><td></td><td><span class="tag no">ready</span></td></tr>
+  <tr><td>WP-06</td><td><strong>Predators</strong><br>Wolf packs that shadow herds, test the weakest animal or a lone survivor, break off when hurt or facing fire, and raid set traps and unguarded food. Reuse the perception and brain structure of the infected.</td><td>copilot</td><td>sim</td><td>WP-05</td><td><span class="tag no">ready</span></td></tr>
+  <tr><td>WP-07</td><td><strong>Hostile survivors in warehouses and stores</strong><br>Groups of degenerate humans hold urban loot buildings: sentries, an alarm call that brings the group, pursuit that gives up at the territory edge. They can be fought, lured into traps or avoided; a defeated one drops tools and food from its own inventory.</td><td>copilot</td><td>sim</td><td></td><td><span class="tag no">ready</span></td></tr>
+  <tr><td>WP-08</td><td><strong>Stinging insects, smoke and venom</strong><br>Fruit trees can hold a nest. Harvesting disturbs it: stings add a poison wound and drain stamina. Smoke (smudge pot, torch) calms a nest so it can be taken as an item, which arms a venom spear or a thrown nest trap that routs humans and predators.</td><td>copilot</td><td>sim</td><td></td><td><span class="tag no">ready</span></td></tr>
+  <tr><td>WP-09</td><td><strong>Difficulty director across every danger</strong><br>Extend ThreatDirector into one budget that places predators, raiders, nests and weather events. The budget follows the story difficulty and eases when the survivor or the colony is in poor condition (low health, hungry dependents, recent death), so pressure rises with capability and never stacks unfairly.</td><td>copilot</td><td>sim</td><td>WP-01, WP-06, WP-07, WP-08</td><td><span class="tag no">ready</span></td></tr>
+  <tr><td>WP-10</td><td><strong>Swimming, rafts and sails</strong><br>Deep water is swum at a stamina cost that rises with carried weight and cold; exhaustion drowns. A lashed raft carries the survivor and cargo; a sail adds wind-dependent speed. Simulation rules and saved state first, presentation second.</td><td>copilot</td><td>sim</td><td>WP-14</td><td><span class="tag no">ready</span></td></tr>
+  <tr><td>WP-11</td><td><strong>Rope traversal: climb, hang and swing</strong><br>A climbing line anchors to trees, ledges and roof edges. The survivor climbs it, hangs to rest briefly and swings across gaps; grip drains stamina and letting go falls. Extends the existing ladder locomotion.</td><td>claude</td><td>presentation</td><td>WP-14</td><td><span class="tag no">ready</span></td></tr>
+  <tr><td>WP-12</td><td><strong>The youngest and the oldest</strong><br>Children and elders join the colony as dependents. They need protein and plant food every day and soft food when ill; they do light work only. Elders speed up reading and teach recipes; children grow into workers over the seasons. Their condition feeds colony morale and the final chapter&#x27;s objectives.</td><td>copilot</td><td>sim</td><td>WP-01</td><td><span class="tag no">ready</span></td></tr>
+  <tr><td>WP-13</td><td><strong>Moving camp</strong><br>Tents, bedding and stores pack into loads; a travois multiplies what one person hauls; colonists follow to a new camp site. Staying too long near one place depletes forage and draws threats, so following the herd is the better strategy.</td><td>copilot</td><td>sim</td><td>WP-05, WP-14</td><td><span class="tag no">ready</span></td></tr>
+  <tr><td>WP-14</td><td><strong>Turn registry gaps into game items</strong><br>For every assembly the registry reports as needs_item or needs_input (raft, sail raft, travois, climbing line, venom jar, venom spear, smudge pot, rope corral, alarm line), add the item or building definition with the right capability block, then re-run the registry so its recipe is emitted.</td><td>copilot</td><td>content</td><td></td><td><span class="tag no">ready</span></td></tr>
+  <tr><td>WP-15</td><td><strong>Registry research loop</strong><br>Run registry.py gaps, answer every prompt in out/research_queue.json from web sources actually opened, ingest the findings, and add elements until every function has at least three with verified sources. Report which claims could not be sourced.</td><td>grok</td><td>research</td><td></td><td><span class="tag no">ready</span></td></tr>
+  <tr><td>WP-16</td><td><strong>Bring Meshy models into the game</strong><br>Add the Unity glTFast package, import Assets/_Nomad/Generated/Models, and map asset ids to characters, animals and structures with the procedural art as fallback when a model is absent. Rig and animate characters with the Meshy CLI (idle, walk, run, climb, swim).</td><td>claude</td><td>presentation</td><td></td><td><span class="tag no">ready</span></td></tr>
+  <tr><td>WP-17</td><td><strong>Bring ElevenLabs audio into the game</strong><br>AudioDirector plays the generated clips by asset id (ambience by weather and biome, creature calls, objective chime, music by story chapter, intro narration) and falls back to procedural audio when a clip is absent.</td><td>claude</td><td>presentation</td><td></td><td><span class="tag no">ready</span></td></tr>
+  <tr><td>WP-18</td><td><strong>A world of city, ranches, orchards and a library</strong><br>The generator always places a reachable library near the start, ranches with rope and herds, orchards with fruit trees, and warehouse districts with packaged food, and rivers or lakes that must be crossed to reach later chapter targets. Deterministic per seed.</td><td>copilot</td><td>sim</td><td></td><td><span class="tag no">ready</span></td></tr>
+  <tr><td>WP-19</td><td><strong>Library books teach nomad recipes</strong><br>Finish the readable &#x27;recipes taught&#x27; rule: registry recipes are hidden until the book for their function has been read, and the journal records which historical people the method came from.</td><td>copilot</td><td>sim</td><td>WP-01</td><td><span class="tag no">ready</span></td></tr>
+  <tr><td>WP-20</td><td><strong>Solar storm weather</strong><br>Add solar storm fronts to the weather system: forecast by aurora the night before, they disable electrical devices and radios, disorient the compass and agitate animals. Heat and cold extremes drive water need and shelter need.</td><td>copilot</td><td>sim</td><td></td><td><span class="tag no">ready</span></td></tr>
+  <tr><td>WP-21</td><td><strong>Rename the product</strong><br>Product name, window title, main menu and build names become Nomad: After the Storm. Namespaces and folder names stay as upstream so upstream fixes keep merging. NOTICE keeps the AFTERFALL attribution.</td><td>claude</td><td>presentation</td><td></td><td><span class="tag no">ready</span></td></tr>
+  <tr><td>WP-22</td><td><strong>Scripted tour of the nomad story and balance pass</strong><br>Extend the scripted tour to play all six chapters on three seeds, record time per chapter and deaths, and tune content values until each chapter takes 20 to 40 minutes without cheats.</td><td>claude</td><td>presentation</td><td>WP-02, WP-05, WP-08, WP-12</td><td><span class="tag no">ready</span></td></tr>
+  <tr><td>WP-23</td><td><strong>Independent review of merged work</strong><br>For each merged pull request, read the diff against its work package and report: unmet acceptance points, rules that can be exploited by a player, and missing tests. File findings as issues; change no code.</td><td>grok</td><td>research</td><td></td><td><span class="tag no">ready</span></td></tr>
+  </table></div>
+  <!--/PACKAGES-->
+</section>
+
+<section id="iterations">
+  <h2>How the plan was reduced</h2>
+  <p class="lead">Five versions. Each was dropped for the next when something checkable showed a cheaper route. Package counts for versions 1 to 3 are estimates from the feature list; version 4 onward is the actual queue.</p>
+  <div class="wrap"><table>
+    <tr><th>Version</th><th>Approach</th><th class="num">Packages</th><th class="num">Need the editor</th><th>What changed it</th></tr>
+    <tr><td>1</td><td>Build the game from an empty Unity project</td><td class="num">~120</td><td class="num">all</td><td>Every subsystem written and debugged from nothing; every check needs Unity open</td></tr>
+    <tr><td>2</td><td>Assemble from open-source parts: a terrain generator, a character controller, an inventory, behaviour trees</td><td class="num">~70</td><td class="num">all</td><td>The parts target Unity 2019 to 2022 and share no conventions; the glue becomes the project. None can be tested headlessly</td></tr>
+    <tr><td>3</td><td>Fork one complete game (AFTERFALL)</td><td class="num">~35</td><td class="num">~12</td><td>18 of 24 vision features are present or partly present. Its 463 tests ran here without Unity</td></tr>
+    <tr><td>4</td><td>Fork, and express the vision as data: a registry linked to existing items, a story file</td><td class="num">23</td><td class="num">8</td><td>The catalogue already holds rope, snares, tents, hides, canteens, books. 33 registry elements link to 100+ existing items; nine objects are new</td></tr>
+    <tr><td>5</td><td>Version 4, with the loop around each package shortened</td><td class="num">23</td><td class="num">8</td><td>Test tiers, official command-line tools instead of our own API clients, one prompt template, folder-disjoint scopes</td></tr>
+  </table></div>
+
+  <h3 style="margin-top:2rem">What was measured</h3>
+  <div class="wrap"><table>
+    <tr><th>Check</th><th>Result</th><th>Effect on the plan</th></tr>
+    <tr><td>Base test suite on plain Linux, no Unity</td><td>463 passed, 12 min 32 s</td><td>Simulation packages can go to an agent with no editor</td></tr>
+    <tr><td>Where the time goes</td><td>Six world-generation classes take 495 of 752 test-seconds</td><td>A quick tier (one package's classes: 5 s of tests after the build) and a fast tier that skips those six</td></tr>
+    <tr><td>First package (story objectives)</td><td>One new file, ten small edits, seven tests; reused the technology counters, so no new save schema</td><td>Confirms "copy the nearest system" as the instruction that matters</td></tr>
+    <tr><td>Registry emit against the game's validator</td><td>Five recipes accepted on the first run</td><td>Content packages can be generated, not hand-written</td></tr>
+    <tr><td>Meshy CLI dry run</td><td>30 credits per textured model, nothing spent</td><td>21 models is about 630 credits; rigging and animation for seven characters is extra</td></tr>
+    <tr><td>Handing a package to a background agent</td><td>It never started, and that was only noticed after 90 minutes</td><td>Confirm an agent has begun before depending on it; keep packages small enough to redo</td></tr>
+  </table></div>
+
+  <h3 style="margin-top:2rem">Reductions tried that did not hold</h3>
+  <div class="wrap"><table>
+    <tr><th>Idea</th><th>Why it was not adopted</th></tr>
+    <tr><td>One large prompt: "build the whole game"</td><td>Exceeds any agent's working context on a 441-script base and leaves nothing to verify until the end</td></tr>
+    <tr><td>Fewer, larger packages</td><td>Merging packages creates overlapping scopes, so agents can no longer work at once; rework after review grows faster than the saving</td></tr>
+    <tr><td>Skip tests to save tokens</td><td>Tests are how an agent with no editor knows it is finished, and how a reviewer avoids reading every line</td></tr>
+    <tr><td>Rename the code to the new game</td><td>Breaks merging of upstream fixes for no player-visible gain. Only the product name changes</td></tr>
+    <tr><td>Write our own Meshy and ElevenLabs clients</td><td>The official Meshy CLI already has dry runs, credit ceilings and duplicate protection; ElevenLabs is three HTTP calls</td></tr>
+    <tr><td>Buy a survival kit from the asset store</td><td>Cannot be committed to a public repository or tested without the editor</td></tr>
+    <tr><td>Switch engine to shorten the editor loop</td><td>Unity is a requirement, and the base is a Unity project</td></tr>
+  </table></div>
+  <p class="note">No further reduction was found. That is a statement about the alternatives examined, not a proof that none exists. The one remaining lever is running Unity tests in GitHub Actions with GameCI, which removes the need for a local machine on eight packages; it needs a Unity licence stored as a repository secret.</p>
+</section>
+
+<section id="status">
+  <h2>What has been executed</h2>
+  <div class="wrap"><table>
+    <tr><th>Item</th><th>State</th></tr>
+    <tr><td>Fork of AFTERFALL with its full history</td><td><span class="tag yes">done</span></td></tr>
+    <tr><td>Master script <code>bootstrap.sh</code> and its four stages: agent harness, Unity build, asset library, testing</td><td><span class="tag yes">done</span> Unity stage skips without an editor</td></tr>
+    <tr><td>Registry: taxonomy of 10 needs and 35 functions, 33 elements, 14 assemblies; build, gaps, enrich, ingest, emit, report</td><td><span class="tag yes">done</span> sources not yet verified online</td></tr>
+    <tr><td>Asset pipeline for Meshy and ElevenLabs with a 12-model, 15-sound, 2-track manifest</td><td><span class="tag part">built</span> dry run only; nothing generated</td></tr>
+    <tr><td>WP-01 Story: six chapters, objectives, difficulty, save and load</td><td><span class="tag yes">done</span> in the simulation; no HUD yet</td></tr>
+    <tr><td>Agent queue, prompt template, issue filing</td><td><span class="tag yes">done</span> issues not yet filed</td></tr>
+    <tr><td>Remaining 22 packages</td><td><span class="tag no">open</span></td></tr>
+    <tr><td>A Unity build of the fork</td><td><span class="tag no">not made</span> no editor on the machine that did this work</td></tr>
+  </table></div>
+</section>
+
+<section id="run">
+  <h2>Carrying it forward</h2>
+<pre><code>git clone https://github.com/MattBannVan/nomad-after-the-storm &amp;&amp; cd nomad-after-the-storm
+./bootstrap.sh                      # harness, Unity, asset library, tests: one summary
+
+python3 scripts/agents/backlog.py issues --create     # one issue per package; assign the sim ones to Copilot
+python3 scripts/agents/backlog.py prompt WP-03        # paste into Claude Code with Unity open
+python3 tools/registry/registry.py gaps               # research prompts for Grok
+
+meshy auth login
+python3 tools/assets/assets.py models --spend --max-credits 700
+ELEVENLABS_API_KEY=... python3 tools/assets/assets.py audio --spend</code></pre>
+  <div class="cols">
+    <p>What needs a person: installing Unity 6000.3.28f1, signing in to Meshy and ElevenLabs and approving the spend, reviewing pull requests, and playing the game. The base has never been played by hand either; that is the first thing to do once it builds.</p>
+  </div>
+</section>
+
+</main>
+<footer>Nomad: After the Storm · built on <a href="https://github.com/Ale-Newport/AfterFall">AFTERFALL</a> (MIT) · <a href="https://github.com/MattBannVan/nomad-after-the-storm">source</a></footer>
+</body>
+</html>

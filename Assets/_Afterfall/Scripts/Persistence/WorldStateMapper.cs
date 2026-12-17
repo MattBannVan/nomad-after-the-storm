@@ -99,6 +99,8 @@ namespace Afterfall.Persistence
             dto.UnlockedTechs.AddRange(w.Tech.Unlocked);
             dto.UnlockedTechs.Sort(StringComparer.Ordinal);
             foreach (KeyValuePair<string, int> kv in w.Tech.Progress) dto.TechProgress[kv.Key] = kv.Value;
+            dto.StoryChapter = w.Story.Chapter;
+            dto.StoryAnnounced = w.Story.Announced;
             dto.DiscoveredPois.AddRange(w.Exploration.DiscoveredPois);
             dto.DiscoveredPois.Sort(StringComparer.Ordinal);
             foreach (Afterfall.Domain.Vehicles.VehicleState v in Sorted(w.Vehicles))
@@ -487,6 +489,8 @@ namespace Afterfall.Persistence
 
             foreach (string t in dto.UnlockedTechs) w.Tech.Unlocked.Add(t);
             foreach (KeyValuePair<string, int> kv in dto.TechProgress) w.Tech.Progress[kv.Key] = kv.Value;
+            w.Story.Chapter = Math.Max(0, dto.StoryChapter);
+            w.Story.Announced = dto.StoryAnnounced;
             UnpackBits(dto.ExploredCells, w.Exploration.Revealed);
             foreach (long chunk in dto.SeededChunks ?? new List<long>()) w.SeededChunks.Add(chunk);
             foreach (long chunk in dto.DormantChunks ?? new List<long>()) w.DormantChunks.Add(chunk);

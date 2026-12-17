@@ -89,6 +89,9 @@ namespace Afterfall.Domain.Content
         public void AddRecipe(RecipeDefinition r) => AddUnique(Recipes, r.Id, r, "recipe");
         public void AddBuilding(BuildingDefinition b) => AddUnique(Buildings, b.Id, b, "building");
         public void AddTech(TechDefinition t) => AddUnique(Techs, t.Id, t, "technology");
+
+        /// <summary>The story's chapters in the order they are played (story.json).</summary>
+        public List<Afterfall.Domain.Story.ChapterDefinition> Story { get; } = new List<Afterfall.Domain.Story.ChapterDefinition>();
         public void AddNode(ResourceNodeDefinition n) => AddUnique(ResourceNodes, n.Id, n, "resource node");
         public void AddLootTable(LootTable l) => AddUnique(LootTables, l.Id, l, "loot table");
 
@@ -192,6 +195,8 @@ namespace Afterfall.Domain.Content
                 }
             }
 
+            CheckStory(db, errors);
+
             foreach (ResourceNodeDefinition n in db.ResourceNodes.Values)
             {
                 if (n.Harvests <= 0) errors.Add($"Node {n.Id}: Harvests must be positive.");
@@ -216,6 +221,42 @@ namespace Afterfall.Domain.Content
             {
                 if (!db.Items.Contains(a.ItemId)) errors.Add($"{context}: unknown item '{a.ItemId}'.");
                 if (a.Quantity <= 0) errors.Add($"{context}: non-positive quantity for '{a.ItemId}'.");
+            }
+        }
+
+        private static void CheckStory(ContentDatabase db, List<string> errors)
+        {
+            var chapters = new HashSet<string>(StringComparer.Ordinal);
+            var objectives = new HashSet<string>(StringComparer.Ordinal);
+            float previous = 0f;
+            foreach (Afterfall.Domain.Story.ChapterDefinition ch in db.Story)
+            {
+                if (string.IsNullOrWhiteSpace(ch.Id) || !chapters.Add(ch.Id)) errors.Add($"Story chapter '{ch.Id}': the id is empty or used twice.");
+                if (ch.Objectives.Count == 0) errors.Add($"Story chapter {ch.Id}: has no objectives.");
+                if (ch.Difficulty <= 0f || ch.Difficulty < previous) errors.Add($"Story chapter {ch.Id}: difficulty must be positive and never lower than the chapter before.");
+                previous = ch.Difficulty;
+                foreach (Afterfall.Domain.Story.StoryObjective o in ch.Objectives)
+                {
+                    string context = $"Story objective {ch.Id}/{o.Id}";
+                    if (string.IsNullOrWhiteSpace(o.Id) || !objectives.Add(o.Id)) errors.Add($"{context}: the id is empty or used twice.");
+                    if (string.IsNullOrWhiteSpace(o.Description)) errors.Add($"{context}: needs a description.");
+                    if (o.Count < 1) errors.Add($"{context}: count must be at least 1.");
+                    string[] targets = o.Targets;
+                    if (targets.Length == 0) errors.Add($"{context}: needs a target.");
+                    // The backpack scan records an item once, the first time it is carried.
+                    if (o.Trigger == UnlockTrigger.AcquireItem && o.Count > targets.Length) errors.Add($"{context}: each item is acquired once, so count cannot exceed the number of targets.");
+                    if (o.Trigger == UnlockTrigger.Start) errors.Add($"{context}: Start is not something the survivor does.");
+                    foreach (string target in targets)
+                    {
+                        if (o.Trigger == UnlockTrigger.BuildStructure)
+                        {
+                            if (!db.Buildings.ContainsKey(target)) errors.Add($"{context}: unknown building '{target}'.");
+                        }
+                        else if (o.Trigger == UnlockTrigger.DiscoverPoi || o.Trigger == UnlockTrigger.Start) continue;
+                        else if (!db.Items.Contains(target)) errors.Add($"{context}: unknown item '{target}'.");
+                        else if (o.Trigger == UnlockTrigger.ReadItem && db.Items.Get(target).Readable == null) errors.Add($"{context}: '{target}' cannot be read.");
+                    }
+                }
             }
         }
 

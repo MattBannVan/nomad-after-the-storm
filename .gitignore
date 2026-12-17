@@ -121,3 +121,8 @@ tools/unity-compile-check/.build/
 # Python bytecode (tools/item-catalog and other scripts)
 __pycache__/
 *.pyc
+
+# Nomad tooling
+/tools/registry/registry.db
+/tools/registry/out/
+__pycache__/
