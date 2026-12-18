@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./bootstrap.sh *)",
+      "Bash(python3 scripts/agents/backlog.py *)",
+      "Bash(python3 scripts/site/build.py)",
+      "Bash(python3 tools/generate_meta.py *)",
+      "Bash(python3 tools/registry/registry.py *)",
+      "Bash(python3 tools/assets/assets.py plan)",
+      "Bash(python3 -m unittest *)",
+      "Bash(dotnet build *)",
+      "Bash(dotnet test *)",
+      "Bash(dotnet format *)",
+      "Bash(tools/run-unity-checks.sh *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)"
+    ],
+    "ask": [
+      "Bash(python3 tools/assets/assets.py models *)",
+      "Bash(python3 tools/assets/assets.py audio *)",
+      "Bash(meshy *)",
+      "Bash(git push *)",
+      "Bash(git commit *)",
+      "Bash(gh *)",
+      "Bash(rm *)"
+    ]
+  }
+}

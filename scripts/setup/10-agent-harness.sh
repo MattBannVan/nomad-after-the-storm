@@ -40,7 +40,7 @@ done
 [ -z "${MESHY_API_KEY:-}" ] && echo "  (Meshy also accepts a browser sign-in: meshy auth login)"
 
 echo "Agent files:"
-for f in AGENTS.md agents/README.md agents/backlog.json agents/prompts/work-package.md; do
+for f in AGENTS.md CLAUDE.md .claude/commands/work-package.md .claude/settings.json agents/README.md agents/backlog.json agents/prompts/work-package.md; do
   if [ -f "$f" ]; then echo "  ok       $f"; else echo "  MISSING  $f"; status=1; fi
 done
 python3 scripts/agents/backlog.py check || status=1

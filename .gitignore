@@ -109,8 +109,8 @@ tools/unity-compile-check/.build/
 # ---------------------------------------------------------------------------
 # Local AI-assistant configuration and private drafts (kept on the developer's machine)
 # ---------------------------------------------------------------------------
-/.claude/
-/CLAUDE.md
+/.claude/settings.local.json
+/.claude/agent-memory/
 /CLAUDE.local.md
 .cursor/
 .aider*
