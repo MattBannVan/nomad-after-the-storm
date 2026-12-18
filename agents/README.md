@@ -19,7 +19,7 @@ python3 scripts/agents/backlog.py issues --create   # one GitHub issue per packa
 
 - **Copilot:** assign the issue to Copilot. Review the pull request when CI is green.
 - **Claude Code:** in the repository, with Unity open and Unity MCP connected
-  (`./bootstrap.sh --only unity --install` adds the package): paste the prompt.
+  (`./bootstrap.sh --only unity --install` adds the package): run `/work-package WP-03`.
 - **Grok:** paste the prompt together with `tools/registry/out/research_queue.json`; save the JSON it
   returns and run `python3 tools/registry/registry.py ingest <file>`.
 
@@ -41,3 +41,21 @@ the first packages:
   can run at the same time without merge conflicts.
 - **Say what was left out.** A pull request that lists its omissions is reviewed in a fraction of
   the time of one that claims everything.
+
+## Claude Code setup
+
+The repository carries a Claude Code configuration built on the command → agent → skill pattern from
+[shanraisshan/claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice):
+
+| Piece | File | Role |
+|---|---|---|
+| Memory | `CLAUDE.md` (imports `AGENTS.md`), `.claude/rules/simulation.md` | Short always-loaded rules; the simulation rules load only when those folders are touched |
+| Command | `.claude/commands/work-package.md` | `/work-package WP-id`: reads the brief, delegates, verifies independently, reports. It may not implement or skip verification |
+| Subagents | `.claude/agents/sim-engineer.md`, `unity-presenter.md` | Do the work in their own context, so the main conversation stays small |
+| Skills | `.claude/skills/nomad-tests`, `unity-checks`, `registry-research` | How to test, how to verify in Unity, how to research; preloaded into the subagents |
+| Settings | `.claude/settings.json` | Test and registry commands run without prompts; spending credits, committing and pushing always ask |
+
+Practices taken from that repository and applied here: keep `CLAUDE.md` far under 200 lines; "run the
+tests" must work on the first try; one package per session; plan before multi-file changes; have a
+different model check the result (Copilot's review on the pull request, Grok in WP-23).
+None of this configuration has been run in Claude Code yet; adjust it after the first package.
