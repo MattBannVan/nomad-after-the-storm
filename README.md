@@ -11,6 +11,8 @@
 
 **Status: a fork with the first pieces in place, not yet a playable Nomad.** The simulation, world, items, crafting, colonists and saves come from [AFTERFALL](https://github.com/Ale-Newport/AfterFall) (MIT), whose own README follows below unchanged. On top of it this repository adds a six-chapter story in the simulation, a registry that maps what historical nomads used onto modern game items, an asset pipeline for Meshy and ElevenLabs that has not generated anything yet, and a queue of 23 work packages for Copilot, Claude and Grok, one of which is done. No Unity build of the fork has been made.
 
+The [procedural art inventory and photorealism workflow](docs/PROCEDURAL_ART_WORKFLOW.md) lists the current visual categories and a proposed path for improving them.
+
 ```bash
 ./bootstrap.sh                 # agent harness, Unity build, asset library, tests
 ./bootstrap.sh --only tests --tests quick
