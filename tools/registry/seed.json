@@ -384,11 +384,13 @@
    "modern": [
     "insect repellent",
     "beekeeper veil",
-    "smoke bomb"
+    "smoke bomb",
+    "smudge pot"
    ],
    "game_items": [
     "insect_repellent",
-    "smoke_bomb"
+    "smoke_bomb",
+    "nomad_smudge_pot"
    ],
    "obtain": [
     "pharmacies",
@@ -816,12 +818,13 @@
    "modern": [
     "whistle",
     "bell",
-    "tin cans on a line"
+    "tin cans and a bell on a line"
    ],
    "game_items": [
     "whistle",
     "whistle_bone",
-    "bell"
+    "bell",
+    "nomad_alarm_line"
    ],
    "obtain": [
     "schools",
@@ -1008,7 +1011,8 @@
     "leash",
     "animal_feed_bag",
     "beef",
-    "milk"
+    "milk",
+    "nomad_rope_corral"
    ],
    "obtain": [
     "pastures",
@@ -1274,11 +1278,11 @@
   },
   {
    "id": "rope_corral",
-   "name": "Rope Corral",
+   "name": "Rope Corral Panel",
    "output": "nomad_rope_corral",
    "requires": {
-    "cordage:rope": 6,
-    "shelter_frame:stake": 8
+    "cordage:rope": 2,
+    "shelter_frame:stake": 2
    },
    "tools": [
     "hammer"
@@ -1286,9 +1290,9 @@
    "chapter": 5,
    "ancient": "corral trap and drive lanes",
    "station": "",
-   "duration": 60,
+   "duration": 30,
    "category": "Nomad",
-   "asset_prompt": "a small livestock corral of wooden stakes and three strands of rope, game asset"
+   "asset_prompt": "a 3 metre fence panel of two wooden stakes and three strands of rope, game asset"
   },
   {
    "id": "alarm_line",

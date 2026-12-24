@@ -1713,5 +1713,23 @@
     "maxSlopeDegrees": 25,
     "buildable": false,
     "fromItem": true
+  },
+  {
+    "id": "rope_fence",
+    "name": "Rope Corral Panel",
+    "description": "Three strands of rope between two stakes: it stands in the way until it is broken. Hold X to roll it up again.",
+    "category": "Defense",
+    "cost": [],
+    "buildSeconds": 1,
+    "maxHealth": 60,
+    "sizeX": 3,
+    "sizeY": 1.2,
+    "sizeZ": 0.2,
+    "visual": "barbed_wire_fence",
+    "color": "#B8996B",
+    "isDefensive": true,
+    "maxSlopeDegrees": 30,
+    "buildable": false,
+    "fromItem": true
   }
 ]

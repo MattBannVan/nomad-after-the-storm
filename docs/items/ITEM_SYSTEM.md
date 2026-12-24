@@ -506,6 +506,13 @@ found in workshops, never made, and no recipe uses gunpowder for one. Each does 
 | Noise Maker | noise: a racket heard for its time, a lure | 60 m | 25 s | 2 s |
 | Firecracker, Homemade Firecracker | noise | 40 m, 30 m | 6 s, 5 s | 2 s |
 
+**Made devices.** The found-only rule covers the whole `explosive` family and anything that blasts or burns
+(`DeviceRules.CanBeMade`, checked by `ContentValidator` for every recipe output). Outside that family, a device that only
+makes noise or smoke may be made. Two are, by registry recipes: the **Alarm Line** (noise, sensor, 30 m for 8 s) has
+`resets: true`, so once quiet it arms again instead of being spent; the **Smudge Pot** (smoke, clock, 3 m for 90 s,
+5 s to catch) stops like an alarm clock and is picked up to set again. `resets` is only valid on a sensor that makes
+noise or smoke. The sensor reacts to the infected only; its smoke chokes the survivor like any other.
+
 The plain kind is **thrown** from the hand like a stone; it lands where it was aimed and goes off after its fuse. The
 **(Sensor)** kind is set down from the backpack, arms after 4 s and goes off when one of the infected comes within
 2.2 m; the survivor does not set it off. The **(Remote)** kind is set down and goes off when a **Radio Trigger** held out

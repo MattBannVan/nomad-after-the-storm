@@ -6,6 +6,7 @@ All notable changes, grouped by release and milestone. Dates are UTC. The projec
 
 ### Added
 
+- Three hand-made nomad objects: an Alarm Line that rings when the infected cross it and resets, a Smudge Pot that smokes for 90 s and is set again, and a Rope Corral Panel set up as a 3 m barrier. Devices that blast or burn, and the whole explosive family, remain found-only; content validation now enforces it.
 - New Kessel Basin games use four suburban parcel profiles. Wider houses have separate entrances and stairs for each dwelling. Existing basin saves regenerate their previous streets.
 
 

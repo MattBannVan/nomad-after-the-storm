@@ -197,13 +197,15 @@ namespace Afterfall.Tests.EditMode
         }
 
         [Test]
-        public void Devices_AreFound_NeverMade()
+        public void DevicesThatBlastOrBurn_AndTheExplosiveFamily_AreFound_NeverMade()
         {
             foreach (ItemDefinition d in TestSupport.Content.Items.All)
             {
                 if (d.Device == null) continue;
                 Assert.Contains(d.Device.Effect, DeviceRules.Effects, d.Id);
                 Assert.Contains(d.Device.Trigger, DeviceRules.Triggers, d.Id);
+                // A line of cans or a smouldering pot is harmless and may be made (DeviceRules.CanBeMade).
+                if (d.Family != "explosive" && DeviceRules.IsHarmless(d.Device)) continue;
                 foreach (var r in TestSupport.Content.Recipes.Values)
                     foreach (var o in r.Outputs)
                         Assert.AreNotEqual(d.Id, o.ItemId, $"{r.Id} makes a device");

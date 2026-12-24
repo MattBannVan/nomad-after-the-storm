@@ -54,6 +54,12 @@ A machine is a building with a `machine` block whose `station` matches its recip
 ```
 Triggers: `Start`, `AcquireItem` (first time the item is in the backpack), `BuildStructure`, `CraftItem` (hand, station or machine output; counts units), `DiscoverPoi`. All conditions must be met, along with all prerequisites.
 
+## Our own items: `Items/nomad.json`
+Items this game adds to the upstream catalogue live in the `nomad` item pack. `tools/registry/registry.py` treats every
+item in it as lacking art, so it stays in `tools/assets/registry_assets.json` after its recipe is emitted. The **Rope
+Corral Panel** deploys the `rope_fence` building (a defensive barrier set up from an item, like the folding barricade);
+it blocks movement but holds no animals yet.
+
 ## Story: `story.json`
 ```json
 { "id": "old_tools", "name": "Old Tools, New Hands", "description": "...", "difficulty": 1.3,
