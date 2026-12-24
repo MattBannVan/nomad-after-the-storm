@@ -48,7 +48,12 @@ jobs:
         with:
           lfs: false
           persist-credentials: false
+      # Dependency review needs the repo dependency graph, which GitHub does not
+      # compute for forks (this repo is a fork of Ale-Newport/AfterFall), so the
+      # action gets Forbidden on every PR. Keep it advisory here; it still posts
+      # its summary when it can run.
       - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        continue-on-error: true
         with:
           fail-on-severity: moderate
           comment-summary-in-pr: on-failure
