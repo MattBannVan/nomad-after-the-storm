@@ -1,0 +1,110 @@
+[
+ {
+  "id": "nomad_alarm_line",
+  "name": "Alarm Line",
+  "description": "Alarm Line. Tin cans and a bell strung on twine between two stakes. Set it down: it arms after 4 s and makes a racket heard 30 m away for 8 s, a lure for the infected when one of the infected comes within 2.2 m. Then it settles and waits for the next.",
+  "category": "Tool",
+  "family": "security",
+  "subcategory": "alarm",
+  "rarity": "common",
+  "handling": "light",
+  "maxStack": 1,
+  "weight": 0.5,
+  "maxDurability": 0,
+  "tags": [
+   "nomad"
+  ],
+  "icon": "AL",
+  "color": "#B8996B",
+  "art": {
+   "shape": "bell",
+   "colors": [
+    "#B8996B",
+    "#E8E6E0",
+    "#C9A227"
+   ]
+  },
+  "device": {
+   "effect": "noise",
+   "trigger": "sensor",
+   "radius": 30,
+   "seconds": 8,
+   "fuse": 0,
+   "resets": true
+  },
+  "deploys": "placed_device",
+  "salvage": [
+   "twine:2"
+  ]
+ },
+ {
+  "id": "nomad_smudge_pot",
+  "name": "Smudge Pot",
+  "description": "Smudge Pot. An old kettle packed with smouldering charcoal and green leaves. Set it down: 5 s later it pours out smoke 3 m around that the infected cannot see through for 90 s; then it stops, to be picked up and set again. Stand clear: the smoke catches in your throat too.",
+  "category": "Tool",
+  "family": "camping",
+  "subcategory": "smoke",
+  "rarity": "common",
+  "handling": "light",
+  "maxStack": 1,
+  "weight": 1.3,
+  "maxDurability": 0,
+  "tags": [
+   "nomad"
+  ],
+  "icon": "SP",
+  "color": "#5E6166",
+  "art": {
+   "shape": "kettle",
+   "colors": [
+    "#5E6166",
+    "#2B2B2B",
+    "#3A3A3E",
+    "#8A8F96"
+   ],
+   "p": {
+    "fill": 0.0
+   }
+  },
+  "device": {
+   "effect": "smoke",
+   "trigger": "clock",
+   "radius": 3,
+   "seconds": 90,
+   "fuse": 5
+  },
+  "deploys": "placed_device",
+  "salvage": [
+   "scrap_metal:1"
+  ]
+ },
+ {
+  "id": "nomad_rope_corral",
+  "name": "Rope Corral Panel",
+  "description": "Rope Corral Panel. Three strands of rope between two stakes, rolled up to carry. Set up from the backpack, a 3 m barrier across a gap; several close a pen. Hold X rolls it up again.",
+  "category": "Construction",
+  "family": "farming",
+  "subcategory": "fence",
+  "rarity": "common",
+  "handling": "carried",
+  "maxStack": 1,
+  "weight": 2.0,
+  "maxDurability": 0,
+  "tags": [
+   "nomad"
+  ],
+  "icon": "RC",
+  "color": "#B8996B",
+  "art": {
+   "shape": "rope",
+   "colors": [
+    "#B8996B",
+    "#7A5634"
+   ]
+  },
+  "deploys": "rope_fence",
+  "salvage": [
+   "rope:1"
+  ]
+ }
+]

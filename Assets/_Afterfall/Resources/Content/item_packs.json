@@ -26,5 +26,6 @@
  "catalog_security",
  "catalog_tool",
  "catalog_vehicle_part",
- "catalog_weapon_part"
+ "catalog_weapon_part",
+ "nomad"
 ]

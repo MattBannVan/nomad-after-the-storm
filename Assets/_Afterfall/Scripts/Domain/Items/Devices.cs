@@ -10,8 +10,9 @@ using Afterfall.Domain.World;
 namespace Afterfall.Domain.Items
 {
     /// <summary>
-    /// A found device (<see cref="ItemDefinition.Device"/>): what it does when it goes off and what sets it off. AFTERFALL
-    /// keeps its workings abstract: devices are found, never made.
+    /// A device (<see cref="ItemDefinition.Device"/>): what it does when it goes off and what sets it off. AFTERFALL
+    /// keeps the workings of anything that blasts or burns abstract: those are found, never made
+    /// (<see cref="DeviceRules.CanBeMade"/>).
     /// </summary>
     public sealed class DeviceStats
     {
@@ -31,6 +32,9 @@ namespace Afterfall.Domain.Items
 
         /// <summary>A thrown device's seconds from landing to going off (0: on landing, like a fire bottle); a clock's from being set down to ringing.</summary>
         public float Fuse { get; set; } = 3f;
+
+        /// <summary>A sensor that is not spent by going off (a line of cans): once quiet it arms again and waits.</summary>
+        public bool Resets { get; set; }
     }
 
     /// <summary>The numbers and words of devices; <see cref="DeviceSystem"/> sets them off.</summary>
@@ -62,6 +66,18 @@ namespace Afterfall.Domain.Items
 
         public static bool IsThrown(DeviceStats d) => d != null && d.Trigger == Timer;
 
+        /// <summary>The item family whose devices are found, never made, whatever they do.</summary>
+        public const string FoundOnlyFamily = "explosive";
+
+        /// <summary>Whether a recipe may make the item: not a device, or one outside the explosive family that only makes noise or smoke.</summary>
+        public static bool CanBeMade(ItemDefinition item) =>
+            item?.Device == null || (item.Family != FoundOnlyFamily && IsHarmless(item.Device));
+
+        public static bool IsHarmless(DeviceStats d) => d != null && (d.Effect == Noise || d.Effect == Smoke);
+
+        /// <summary>Whether <see cref="DeviceStats.Resets"/> makes sense: only a sensor that makes noise or smoke.</summary>
+        public static bool CanReset(DeviceStats d) => d != null && d.Trigger == Sensor && IsHarmless(d);
+
         /// <summary>A blast's damage at <paramref name="distance"/> from its centre: full there, a third at the edge, none beyond.</summary>
         public static float BlastAt(float distance, float radius, float full) =>
             distance >= radius ? 0f : full * (1f - 0.67f * Math.Max(0f, distance) / Math.Max(0.1f, radius));
@@ -78,9 +94,14 @@ namespace Afterfall.Domain.Items
             }
             switch (d.Trigger)
             {
-                case Sensor: return $"Set it down: it arms after {ArmSeconds:0} s and {what} when one of the infected comes within {SensorRange:0.#} m.";
+                case Sensor:
+                    return $"Set it down: it arms after {ArmSeconds:0} s and {what} when one of the infected comes within {SensorRange:0.#} m." +
+                        (d.Resets ? " Then it settles and waits for the next." : "");
                 case Remote: return $"Set it down: it {what} when a radio trigger within {RemoteRange:0} m sets it off.";
-                case Clock: return $"Set it down: {d.Fuse:0} s later it rings and {what}; then it stops, to be picked up and set again.";
+                case Clock:
+                    return d.Effect == Noise
+                        ? $"Set it down: {d.Fuse:0} s later it rings and {what}; then it stops, to be picked up and set again."
+                        : $"Set it down: {d.Fuse:0} s later it {what}; then it stops, to be picked up and set again.";
                 default: return d.Fuse <= 0f ? $"Throw it: it breaks where it lands and {what}." : $"Throw it: {d.Fuse:0} s after it lands it {what}.";
             }
         }
@@ -246,7 +267,8 @@ namespace Afterfall.Domain.Items
                 }
                 if (now >= s.EndsAt)
                 {
-                    if (d.Trigger == DeviceRules.Clock) StopRinging(s);
+                    if (d.Trigger == DeviceRules.Clock) StopRinging(s, d);
+                    else if (DeviceRules.CanReset(d) && d.Resets) Reset(s);
                     else _gone.Add(s.Id);
                     continue;
                 }
@@ -305,12 +327,22 @@ namespace Afterfall.Domain.Items
         }
 
         /// <summary>An alarm clock that has rung stops, and waits to be picked up and set again.</summary>
-        private void StopRinging(Structure s)
+        private void StopRinging(Structure s, DeviceStats d)
         {
             s.EndsAt = -1.0;
             s.FuseAt = -1.0;
             _world.MarkChanged();
-            _bus?.Publish(new Notification($"The {Names.Common(_content.Items.NameOf(s.SourceItem))} stops ringing.", Severity.Info));
+            string name = Names.Common(_content.Items.NameOf(s.SourceItem));
+            _bus?.Publish(new Notification(d.Effect == DeviceRules.Noise ? $"The {name} stops ringing." : $"The {name} burns out.", Severity.Info));
+        }
+
+        /// <summary>A resetting sensor that has gone quiet arms again, as if just set down.</summary>
+        private void Reset(Structure s)
+        {
+            s.EndsAt = -1.0;
+            s.FuseAt = -1.0;
+            s.ArmedAt = Now + DeviceRules.ArmSeconds;
+            _world.MarkChanged();
         }
 
         private void Burn(Structure s, DeviceStats d, float dt, double now)

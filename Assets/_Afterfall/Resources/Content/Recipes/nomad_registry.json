@@ -77,5 +77,47 @@
   ],
   "duration": 30.0,
   "category": "Nomad"
+ },
+ {
+  "id": "nomad_smudge_pot",
+  "name": "Smudge Pot",
+  "inputs": [
+   "kettle:1",
+   "charcoal:2"
+  ],
+  "outputs": [
+   "nomad_smudge_pot:1"
+  ],
+  "duration": 10.0,
+  "category": "Nomad"
+ },
+ {
+  "id": "nomad_rope_corral",
+  "name": "Rope Corral Panel",
+  "inputs": [
+   "rope:2",
+   "stake:2"
+  ],
+  "outputs": [
+   "nomad_rope_corral:1"
+  ],
+  "tools": [
+   "hammer"
+  ],
+  "duration": 30.0,
+  "category": "Nomad"
+ },
+ {
+  "id": "nomad_alarm_line",
+  "name": "Alarm Line",
+  "inputs": [
+   "twine:2",
+   "bell:1"
+  ],
+  "outputs": [
+   "nomad_alarm_line:1"
+  ],
+  "duration": 10.0,
+  "category": "Nomad"
  }
 ]

@@ -62,16 +62,16 @@
   "kind": "model",
   "name": "Smudge Pot",
   "prompt": "an old metal can with smoke holes hanging from a wire handle, smouldering, game asset",
-  "reason": "needs_item",
+  "reason": "needs_model",
   "assembly": "smudge_pot",
   "blocked_by": []
  },
  {
   "id": "nomad_rope_corral",
   "kind": "model",
-  "name": "Rope Corral",
-  "prompt": "a small livestock corral of wooden stakes and three strands of rope, game asset",
-  "reason": "needs_item",
+  "name": "Rope Corral Panel",
+  "prompt": "a 3 metre fence panel of two wooden stakes and three strands of rope, game asset",
+  "reason": "needs_model",
   "assembly": "rope_corral",
   "blocked_by": []
  },
@@ -80,7 +80,7 @@
   "kind": "model",
   "name": "Alarm Line",
   "prompt": "tin cans and a small bell strung on twine between two stakes, game asset",
-  "reason": "needs_item",
+  "reason": "needs_model",
   "assembly": "alarm_line",
   "blocked_by": []
  }

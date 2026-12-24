@@ -762,9 +762,9 @@ namespace Afterfall.Tests
                         break;
                 }
                 TestSupport.Run(s, d.Seconds + 1.0, 0.25);
-                if (d.Trigger == DeviceRules.Clock)
+                if (d.Trigger == DeviceRules.Clock || d.Resets)
                 {
-                    if (!s.World.Structures.ContainsKey(placed.Id) || placed.EndsAt >= 0.0) return "the alarm did not stop and wait";
+                    if (!s.World.Structures.ContainsKey(placed.Id) || placed.EndsAt >= 0.0) return "it did not stop and wait";
                     s.Player.Position = placed.Position + new Vec3(1f, 0f, 0f);
                     OpResult up = s.Demolish(placed.Id);
                     if (!up.Ok || SlotHolding(bag, dev.Id) < 0) return "it could not be picked up to set again: " + up.Message;

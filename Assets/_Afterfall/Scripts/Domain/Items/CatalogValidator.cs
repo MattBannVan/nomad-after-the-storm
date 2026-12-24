@@ -325,6 +325,8 @@ namespace Afterfall.Domain.Items
                     errors.Add($"{who}: a device goes off as {string.Join("/", DeviceRules.Effects)} on {string.Join("/", DeviceRules.Triggers)}, not '{i.Device.Effect}' on '{i.Device.Trigger}'.");
                 if (i.Device.Radius <= 0f || i.Device.Seconds < 0f || i.Device.Fuse < 0f)
                     errors.Add($"{who}: a device needs a radius, and its seconds and fuse cannot be negative.");
+                if (i.Device.Resets && !DeviceRules.CanReset(i.Device))
+                    errors.Add($"{who}: only a sensor that makes noise or smoke can reset.");
                 if (!DeviceRules.IsThrown(i.Device) && i.Deploys != DeviceRules.PlacedDevice)
                     errors.Add($"{who}: a sensor or remote device is set down as '{DeviceRules.PlacedDevice}'.");
             }

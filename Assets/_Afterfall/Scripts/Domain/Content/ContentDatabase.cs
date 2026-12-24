@@ -154,6 +154,9 @@ namespace Afterfall.Domain.Content
                 if (r.Duration <= 0) errors.Add($"Recipe {r.Id}: duration must be positive.");
                 CheckAmounts(db, errors, $"Recipe {r.Id} input", r.Inputs);
                 CheckAmounts(db, errors, $"Recipe {r.Id} output", r.Outputs);
+                foreach (ItemAmount o in r.Outputs)
+                    if (db.Items.TryGet(o.ItemId, out ItemDefinition made) && !DeviceRules.CanBeMade(made))
+                        errors.Add($"Recipe {r.Id}: makes the device '{o.ItemId}'; only noise and smoke devices outside the explosive family are made.");
                 if (!string.IsNullOrEmpty(r.Station) && !stations.Contains(r.Station)) errors.Add($"Recipe {r.Id}: no building provides station '{r.Station}'.");
                 CheckTech(db, errors, $"Recipe {r.Id}", r.RequiredTech);
             }

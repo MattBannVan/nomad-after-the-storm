@@ -51,12 +51,16 @@ def write_json(path, data):
         f.write("\n")
 
 
+OWN_ITEM_PACK = "nomad"
+
+
 def load_catalog(content=CONTENT):
-    """Game item ids and the recipes that already produce each item."""
+    """Game item ids and the recipes that already produce each item. Items of our own pack are marked "own"."""
     items, produced = {}, {}
     for path in [os.path.join(content, "items.json")] + sorted(glob.glob(os.path.join(content, "Items", "*.json"))):
+        own = os.path.basename(path) == OWN_ITEM_PACK + ".json"
         for it in load_json(path):
-            items[it["id"]] = it
+            items[it["id"]] = dict(it, own=True) if own else it
     for path in [os.path.join(content, "recipes.json")] + sorted(glob.glob(os.path.join(content, "Recipes", "*.json"))):
         if os.path.basename(path) == RECIPE_PACK + ".json":
             continue
@@ -145,6 +149,8 @@ def resolve(elements, assemblies, items, produced):
                 unresolved.append(eid)
         a["inputs"] = inputs
         a["unresolved"] = unresolved
+        # An item we added has no upstream art: it still needs a model after its recipe exists.
+        a["needs_model"] = a["output"] not in items or bool(items[a["output"]].get("own"))
         if a["output"] not in items:
             a["status"] = "needs_item"
         elif unresolved:
@@ -320,9 +326,10 @@ def emit(args=None):
             r["duration"] = float(a.get("duration", 20))
             r["category"] = a.get("category", "Nomad")
             recipes.append(r)
-        if a["status"] in ("needs_item", "needs_input"):
+        if a["needs_model"]:
             assets.append({"id": a["output"], "kind": "model", "name": a["name"], "prompt": a.get("asset_prompt", a["name"]),
-                           "reason": a["status"], "assembly": a["id"], "blocked_by": a["unresolved"]})
+                           "reason": a["status"] if a["status"].startswith("needs_") else "needs_model",
+                           "assembly": a["id"], "blocked_by": a["unresolved"]})
     pack_path = os.path.join(CONTENT, "Recipes", RECIPE_PACK + ".json")
     write_json(pack_path, recipes)
     index_path = os.path.join(CONTENT, "recipe_packs.json")
@@ -332,7 +339,7 @@ def emit(args=None):
         write_json(index_path, index)
     write_json(ASSET_MANIFEST, assets)
     print(f"registry: {len(recipes)} recipes -> {os.path.relpath(pack_path, ROOT)}; "
-          f"{len(assets)} objects still need an item and a model -> {os.path.relpath(ASSET_MANIFEST, ROOT)}")
+          f"{len(assets)} objects still need a model -> {os.path.relpath(ASSET_MANIFEST, ROOT)}")
     return recipes, assets
 
 
@@ -366,8 +373,9 @@ def report(args=None):
     for a in reg["assemblies"]:
         lines.append(f"| {a['name']} | `{a['output']}` | {a['status']} | {', '.join(a['inputs'])} | {', '.join(a['unresolved'])} |")
     lines += ["", "Status: `recipe` = emitted into the game; `exists` = the game already has a recipe; "
-              "`needs_item` = the output is not a game item yet (it is in the asset manifest); "
-              "`needs_input` = an element it needs has no game item yet.", ""]
+              "`needs_item` = the output is not a game item yet; "
+              "`needs_input` = an element it needs has no game item yet. "
+              "Every object of ours without upstream art is in the asset manifest, craftable or not.", ""]
     if reg["gaps"]["sections"]:
         lines += ["## Empty sections", "", ", ".join(f"`{g}`" for g in reg["gaps"]["sections"]), ""]
     text = "\n".join(lines)
