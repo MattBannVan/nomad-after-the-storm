@@ -15,7 +15,9 @@
    "sew"
   ],
   "duration": 20.0,
-  "category": "Nomad"
+  "category": "Nomad",
+  "taughtBy": "husbandry",
+  "origin": "the tipi of the Plains peoples of North America"
  },
  {
   "id": "nomad_torch",
@@ -44,7 +46,9 @@
    "cut"
   ],
   "duration": 12.0,
-  "category": "Nomad"
+  "category": "Nomad",
+  "taughtBy": "trapping",
+  "origin": "the fire-hardened spears of the earliest hunters"
  },
  {
   "id": "nomad_jerky",
@@ -60,7 +64,9 @@
    "cut"
   ],
   "duration": 40.0,
-  "category": "Nomad"
+  "category": "Nomad",
+  "taughtBy": "foraging",
+  "origin": "the borts of Mongol herders and the pemmican of the Cree"
  },
  {
   "id": "nomad_hide_sleeping_bag",
@@ -76,7 +82,9 @@
    "sew"
   ],
   "duration": 30.0,
-  "category": "Nomad"
+  "category": "Nomad",
+  "taughtBy": "husbandry",
+  "origin": "the buffalo robes of the Plains peoples"
  },
  {
   "id": "nomad_smudge_pot",
@@ -89,7 +97,9 @@
    "nomad_smudge_pot:1"
   ],
   "duration": 10.0,
-  "category": "Nomad"
+  "category": "Nomad",
+  "taughtBy": "foraging",
+  "origin": "the smudge fires herders lit against biting insects"
  },
  {
   "id": "nomad_rope_corral",
@@ -105,7 +115,9 @@
    "hammer"
   ],
   "duration": 30.0,
-  "category": "Nomad"
+  "category": "Nomad",
+  "taughtBy": "trapping",
+  "origin": "the corrals reindeer herders drove their animals into"
  },
  {
   "id": "nomad_alarm_line",
@@ -118,6 +130,7 @@
    "nomad_alarm_line:1"
   ],
   "duration": 10.0,
-  "category": "Nomad"
+  "category": "Nomad",
+  "taughtBy": "tracking"
  }
 ]

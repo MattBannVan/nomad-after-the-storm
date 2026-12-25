@@ -100,40 +100,51 @@
    "action": "boil"
   },
   "trap": {
-   "desc": "Catch animals without being present"
+   "desc": "Catch animals without being present",
+   "book": "trapping"
   },
   "pierce": {
-   "desc": "Kill or hold at a distance with a point"
+   "desc": "Kill or hold at a distance with a point",
+   "book": "trapping"
   },
   "fish": {
    "desc": "Take fish from water",
-   "action": "fish"
+   "action": "fish",
+   "book": "fishing"
   },
   "butcher": {
    "desc": "Turn a carcass into meat, hide, sinew and bone",
-   "action": "cut"
+   "action": "cut",
+   "book": "trapping"
   },
   "preserve": {
-   "desc": "Keep food edible while travelling"
+   "desc": "Keep food edible while travelling",
+   "book": "foraging"
   },
   "forage": {
-   "desc": "Gather fruit, nuts, greens and roots"
+   "desc": "Gather fruit, nuts, greens and roots",
+   "book": "foraging"
   },
   "dig": {
    "desc": "Break and move soil",
-   "action": "dig"
+   "action": "dig",
+   "book": "foraging"
   },
   "repel_insects": {
-   "desc": "Drive off or survive stinging insects"
+   "desc": "Drive off or survive stinging insects",
+   "book": "foraging"
   },
   "cover": {
-   "desc": "Shed rain, wind and sun"
+   "desc": "Shed rain, wind and sun",
+   "book": "husbandry"
   },
   "frame": {
-   "desc": "Hold a cover up"
+   "desc": "Hold a cover up",
+   "book": "husbandry"
   },
   "insulate": {
-   "desc": "Keep body heat in"
+   "desc": "Keep body heat in",
+   "book": "husbandry"
   },
   "bind": {
    "desc": "Tie, lash and hang"
@@ -157,10 +168,12 @@
    "desc": "Catch wind to move a float"
   },
   "haul": {
-   "desc": "Move more than one person can carry"
+   "desc": "Move more than one person can carry",
+   "book": "husbandry"
   },
   "navigate": {
-   "desc": "Know where you are and where the herd went"
+   "desc": "Know where you are and where the herd went",
+   "book": "tracking"
   },
   "strike": {
    "desc": "Fight at arm's length"
@@ -169,7 +182,8 @@
    "desc": "Add venom or irritant to a weapon or trap"
   },
   "alarm": {
-   "desc": "Warn the camp"
+   "desc": "Warn the camp",
+   "book": "tracking"
   },
   "cut": {
    "desc": "Slice, carve and skin",
@@ -188,19 +202,23 @@
    "action": "sharpen"
   },
   "nourish": {
-   "desc": "Food the youngest and oldest can eat"
+   "desc": "Food the youngest and oldest can eat",
+   "book": "husbandry"
   },
   "heal": {
-   "desc": "Treat wounds, stings and sickness"
+   "desc": "Treat wounds, stings and sickness",
+   "book": "first_aid"
   },
   "rest": {
-   "desc": "Sleep safely and recover stamina"
+   "desc": "Sleep safely and recover stamina",
+   "book": "husbandry"
   },
   "teach": {
    "desc": "Pass on how earlier peoples lived"
   },
   "track": {
-   "desc": "Find and follow animals"
+   "desc": "Find and follow animals",
+   "book": "tracking"
   }
  },
  "elements": [
@@ -1473,6 +1491,8 @@
    "duration": 20,
    "category": "Nomad",
    "asset_prompt": "a small conical hide tent on wooden poles, weathered, post-apocalyptic nomad camp, game asset",
+   "function": "cover",
+   "people": "the tipi of the Plains peoples of North America",
    "origin": "seed",
    "inputs": [
     "cow_angus_leather_fur:4",
@@ -1499,6 +1519,7 @@
    "duration": 8,
    "category": "Nomad",
    "asset_prompt": "a hand-made torch, branch wrapped in cloth and twine, game asset",
+   "function": "light",
    "origin": "seed",
    "inputs": [
     "tree_branch:1",
@@ -1525,6 +1546,8 @@
    "duration": 12,
    "category": "Nomad",
    "asset_prompt": "a rough wooden spear with a carved point, game asset",
+   "function": "pierce",
+   "people": "the fire-hardened spears of the earliest hunters",
    "origin": "seed",
    "inputs": [
     "large_branch:1"
@@ -1549,6 +1572,8 @@
    "duration": 40,
    "category": "Nomad",
    "asset_prompt": "strips of dried meat on a wooden rack, game asset",
+   "function": "preserve",
+   "people": "the borts of Mongol herders and the pemmican of the Cree",
    "origin": "seed",
    "inputs": [
     "beef:1"
@@ -1574,6 +1599,8 @@
    "duration": 30,
    "category": "Nomad",
    "asset_prompt": "a rolled sleeping bag sewn from animal hide, game asset",
+   "function": "insulate",
+   "people": "the buffalo robes of the Plains peoples",
    "origin": "seed",
    "inputs": [
     "sheep_leather_fur:2",
@@ -1601,6 +1628,7 @@
    "duration": 60,
    "category": "Nomad",
    "asset_prompt": "a makeshift raft of blue plastic drums and planks lashed with rope, game asset",
+   "function": "float",
    "origin": "seed",
    "inputs": [
     "steel_drum:4",
@@ -1631,6 +1659,7 @@
    "duration": 90,
    "category": "Nomad",
    "asset_prompt": "a makeshift raft with a tarp sail on a pole mast, drums and planks, game asset",
+   "function": "sail",
    "origin": "seed",
    "inputs": [
     "steel_drum:4",
@@ -1660,6 +1689,8 @@
    "duration": 30,
    "category": "Nomad",
    "asset_prompt": "a travois drag sled of two long poles with a tarp bed lashed between, game asset",
+   "function": "haul",
+   "people": "the travois of the Plains peoples",
    "origin": "seed",
    "inputs": [
     "large_branch:2",
@@ -1685,6 +1716,7 @@
    "duration": 15,
    "category": "Nomad",
    "asset_prompt": "a coil of knotted climbing rope with an improvised steel hook, game asset",
+   "function": "climb",
    "origin": "seed",
    "inputs": [
     "rope:2",
@@ -1709,6 +1741,7 @@
    "duration": 10,
    "category": "Nomad",
    "asset_prompt": "a glass jar holding a papery wasp nest, sealed with cloth, game asset",
+   "function": "envenom",
    "origin": "seed",
    "inputs": [
     "empty_bottle:1"
@@ -1734,6 +1767,7 @@
    "duration": 10,
    "category": "Nomad",
    "asset_prompt": "a wooden spear with a dark stained tip bound in cord, game asset",
+   "function": "envenom",
    "origin": "seed",
    "inputs": [
     "spear_crafted:1"
@@ -1759,6 +1793,8 @@
    "duration": 10,
    "category": "Nomad",
    "asset_prompt": "an old metal can with smoke holes hanging from a wire handle, smouldering, game asset",
+   "function": "repel_insects",
+   "people": "the smudge fires herders lit against biting insects",
    "origin": "seed",
    "inputs": [
     "kettle:1",
@@ -1785,6 +1821,8 @@
    "duration": 30,
    "category": "Nomad",
    "asset_prompt": "a 3 metre fence panel of two wooden stakes and three strands of rope, game asset",
+   "function": "trap",
+   "people": "the corrals reindeer herders drove their animals into",
    "origin": "seed",
    "inputs": [
     "rope:2",
@@ -1809,6 +1847,7 @@
    "duration": 10,
    "category": "Nomad",
    "asset_prompt": "tin cans and a small bell strung on twine between two stakes, game asset",
+   "function": "alarm",
    "origin": "seed",
    "inputs": [
     "twine:2",

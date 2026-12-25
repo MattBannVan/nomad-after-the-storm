@@ -406,6 +406,14 @@ namespace Afterfall.Persistence
         public string Gather { get; set; } = "";
     }
 
+    public sealed class JournalEntryDto
+    {
+        public string Subject { get; set; } = "";
+        public string Book { get; set; } = "";
+        public int Day { get; set; }
+        public List<string> Recipes { get; set; } = new List<string>();
+    }
+
     public sealed class WorldDto
     {
         public int Seed { get; set; }
@@ -439,6 +447,9 @@ namespace Afterfall.Persistence
         /// <summary>Index of the story chapter being played (saves from before the story start it at the first).</summary>
         public int StoryChapter { get; set; }
         public bool StoryAnnounced { get; set; }
+
+        /// <summary>The journal's entries in the order they were written (absent in saves from before the journal).</summary>
+        public List<JournalEntryDto> Journal { get; set; } = new List<JournalEntryDto>();
 
         /// <summary>Explored cells as a base64 bitset.</summary>
         public string ExploredCells { get; set; } = "";

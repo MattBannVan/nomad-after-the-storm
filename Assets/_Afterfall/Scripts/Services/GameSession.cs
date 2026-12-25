@@ -46,6 +46,7 @@ namespace Afterfall.Services
             Tech = new TechnologyService(Content.Techs, World.Tech, Events);
             Story = new Afterfall.Domain.Story.StoryService(Content.Story, World.Story, World.Tech, Events);
             Tech.Recorded = Story.Evaluate;
+            Afterfall.Domain.Story.JournalRules.CatchUp(World.Journal, Content, World.Tech, World.Clock.Day);
             Construction = new ConstructionService(World, Content, Events, Tech);
             Power = new PowerSystem(World, Content, Events);
             Machines = new MachineSystem(World, Content, Events, Tech);
@@ -607,6 +608,13 @@ namespace Afterfall.Services
                 if (Vec3.Distance(s.Position, Player.Position) <= StationRange) set.Add(def.CraftingStation);
             }
             return set;
+        }
+
+        /// <summary>Whether the survivor knows the recipe: it needs no book, or one on its subject has been read.</summary>
+        public bool KnowsRecipe(string recipeId)
+        {
+            RecipeDefinition r = Content.Recipe(recipeId);
+            return r != null && Afterfall.Domain.Story.JournalRules.Knows(r, Content.Items, World.Tech);
         }
 
         public CraftCheck CheckRecipe(string recipeId)

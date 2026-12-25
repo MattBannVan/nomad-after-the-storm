@@ -96,6 +96,8 @@ def validate_findings(doc, taxonomy):
         aid = a.get("id", "")
         if not ID_RE.match(aid):
             errors.append(f"assembly id '{aid}' must be snake_case")
+        if a.get("function") and a["function"] not in taxonomy["functions"]:
+            errors.append(f"{aid}: unknown function '{a['function']}'")
         if not ID_RE.match(a.get("output", "")):
             errors.append(f"{aid}: output must be a snake_case item id")
         req = a.get("requires", {})
@@ -325,6 +327,12 @@ def emit(args=None):
                 r["tools"] = a["tools"]
             r["duration"] = float(a.get("duration", 20))
             r["category"] = a.get("category", "Nomad")
+            # The book on the assembly's function teaches it; the journal records whose method it was.
+            book = reg["functions"].get(a.get("function", ""), {}).get("book", "")
+            if book:
+                r["taughtBy"] = book
+                if a.get("people"):
+                    r["origin"] = a["people"]
             recipes.append(r)
         if a["needs_model"]:
             assets.append({"id": a["output"], "kind": "model", "name": a["name"], "prompt": a.get("asset_prompt", a["name"]),

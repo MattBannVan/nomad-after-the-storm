@@ -31,6 +31,13 @@ namespace Afterfall.Domain.Crafting
             IReadOnlyList<Inventory> toolSources = null)
         {
             var check = new CraftCheck();
+            string unknown = Afterfall.Domain.Story.JournalRules.Unknown(recipe, source.Catalog, tech);
+            if (unknown.Length > 0)
+            {
+                check.Locked = true;
+                check.Reason = unknown;
+                return check;
+            }
             if (!tech.IsUnlocked(recipe.RequiredTech))
             {
                 check.Locked = true;

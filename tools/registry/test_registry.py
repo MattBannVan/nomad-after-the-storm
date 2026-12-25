@@ -48,5 +48,15 @@ class RegistryLogic(unittest.TestCase):
         self.assertEqual([], unprovided)
 
 
+class Emit(unittest.TestCase):
+    def test_emitted_recipes_name_the_book_for_their_function_and_whose_method_it_was(self):
+        recipes, _ = registry.emit()
+        by_id = {r["id"]: r for r in recipes}
+        self.assertEqual("husbandry", by_id["nomad_hide_tent"]["taughtBy"])
+        self.assertIn("tipi", by_id["nomad_hide_tent"]["origin"])
+        self.assertNotIn("taughtBy", by_id["nomad_torch"], "a function without a book is known from the start")
+        self.assertNotIn("seed", [r.get("origin") for r in recipes])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -28,6 +28,15 @@ namespace Afterfall.Domain.Crafting
         public string Category { get; set; } = "General";
 
         /// <summary>
+        /// The readable subject that teaches it ("husbandry"): unknown until a book on that subject has been read
+        /// (<c>JournalRules.Knows</c>). "" = known from the start.
+        /// </summary>
+        public string TaughtBy { get; set; } = "";
+
+        /// <summary>Whose method it was, for the journal ("the tipi of the Plains peoples").</summary>
+        public string Origin { get; set; } = "";
+
+        /// <summary>
         /// Tools the crafter needs by action ("saw"; "carve|cut" takes either), found in the backpack or a crate within
         /// reach. They are kept and worn once per craft. Only hand, workbench and campfire recipes name tools.
         /// </summary>

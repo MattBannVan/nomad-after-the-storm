@@ -85,7 +85,17 @@ namespace Afterfall.Services
 
             ItemDefinition read = ReadingRules.Tick(p, _session.Content.Items, dt, w.Clock.SecondsPerGameHour, out string stopped);
             if (stopped != null) _session.Events.Publish(new Notification(stopped, Severity.Info));
-            if (read != null) _session.Events.Publish(new Notification(ReadingRules.Finish(read, _session.Tech).Message, Severity.Success));
+            if (read != null)
+            {
+                _session.Events.Publish(new Notification(ReadingRules.Finish(read, _session.Tech).Message, Severity.Success));
+                Afterfall.Domain.Story.JournalEntry entry = Afterfall.Domain.Story.JournalRules.Record(w.Journal, _session.Content, read, w.Clock.Day);
+                if (entry != null)
+                {
+                    _session.Events.Publish(new Afterfall.Domain.Story.JournalEntryAdded(entry));
+                    _session.Events.Publish(new Notification(
+                        "Journal: you now know how to make " + string.Join(", ", entry.Recipes.ConvertAll(id => _session.Content.Recipe(id).Name)) + ".", Severity.Success));
+                }
+            }
 
             // Lights that are on use their battery or fuel; a candle or torch burns away.
             _lightNotes.Clear();
