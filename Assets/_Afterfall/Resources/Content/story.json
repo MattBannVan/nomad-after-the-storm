@@ -59,7 +59,7 @@
     "id": "read_herding",
     "description": "Read how herders lived beside their animals",
     "trigger": "ReadItem",
-    "target": "book_husbandry|book_tracking",
+    "target": "book_husbandry|book_husbandry_set",
     "count": 1
    }
   ]

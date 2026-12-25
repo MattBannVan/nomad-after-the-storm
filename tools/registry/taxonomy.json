@@ -1,53 +1,239 @@
 {
-  "sections": ["ancient", "modern", "game_items", "obtain", "hazards", "sources"],
-  "required_sections": ["ancient", "modern", "game_items", "obtain", "sources"],
-  "needs": {
-    "water":     {"title": "Fresh water",          "functions": ["carry_water", "purify_water", "boil"]},
-    "protein":   {"title": "Protein",              "functions": ["trap", "pierce", "fish", "butcher", "preserve"]},
-    "plants":    {"title": "Fruit and vegetables", "functions": ["forage", "dig", "repel_insects"]},
-    "shelter":   {"title": "Temporary shelter",    "functions": ["cover", "frame", "insulate", "bind"]},
-    "fire":      {"title": "Fire and light",       "functions": ["ignite", "fuel", "light"]},
-    "mobility":  {"title": "Travel and traversal", "functions": ["climb", "float", "sail", "haul", "navigate"]},
-    "security":  {"title": "Defence",              "functions": ["strike", "pierce", "envenom", "alarm"]},
-    "making":    {"title": "Making and mending",   "functions": ["cut", "bind", "sew", "hammer", "sharpen"]},
-    "care":      {"title": "Care of young and old", "functions": ["nourish", "heal", "rest"]},
-    "knowledge": {"title": "Knowledge",            "functions": ["teach", "track"]}
+ "sections": [
+  "ancient",
+  "modern",
+  "game_items",
+  "obtain",
+  "hazards",
+  "sources"
+ ],
+ "required_sections": [
+  "ancient",
+  "modern",
+  "game_items",
+  "obtain",
+  "sources"
+ ],
+ "needs": {
+  "water": {
+   "title": "Fresh water",
+   "functions": [
+    "carry_water",
+    "purify_water",
+    "boil"
+   ]
   },
-  "functions": {
-    "carry_water":   {"desc": "Hold and transport drinking water"},
-    "purify_water":  {"desc": "Make found water safe to drink"},
-    "boil":          {"desc": "Heat water or food in a vessel", "action": "boil"},
-    "trap":          {"desc": "Catch animals without being present"},
-    "pierce":        {"desc": "Kill or hold at a distance with a point"},
-    "fish":          {"desc": "Take fish from water", "action": "fish"},
-    "butcher":       {"desc": "Turn a carcass into meat, hide, sinew and bone", "action": "cut"},
-    "preserve":      {"desc": "Keep food edible while travelling"},
-    "forage":        {"desc": "Gather fruit, nuts, greens and roots"},
-    "dig":           {"desc": "Break and move soil", "action": "dig"},
-    "repel_insects": {"desc": "Drive off or survive stinging insects"},
-    "cover":         {"desc": "Shed rain, wind and sun"},
-    "frame":         {"desc": "Hold a cover up"},
-    "insulate":      {"desc": "Keep body heat in"},
-    "bind":          {"desc": "Tie, lash and hang"},
-    "ignite":        {"desc": "Start a fire"},
-    "fuel":          {"desc": "Keep a fire burning"},
-    "light":         {"desc": "See after dark"},
-    "climb":         {"desc": "Go up trees, cliffs and buildings"},
-    "float":         {"desc": "Stay on top of water"},
-    "sail":          {"desc": "Catch wind to move a float"},
-    "haul":          {"desc": "Move more than one person can carry"},
-    "navigate":      {"desc": "Know where you are and where the herd went"},
-    "strike":        {"desc": "Fight at arm's length"},
-    "envenom":       {"desc": "Add venom or irritant to a weapon or trap"},
-    "alarm":         {"desc": "Warn the camp"},
-    "cut":           {"desc": "Slice, carve and skin", "action": "cut"},
-    "sew":           {"desc": "Join hide and cloth", "action": "sew"},
-    "hammer":        {"desc": "Drive, pound and knap", "action": "hammer"},
-    "sharpen":       {"desc": "Restore an edge", "action": "sharpen"},
-    "nourish":       {"desc": "Food the youngest and oldest can eat"},
-    "heal":          {"desc": "Treat wounds, stings and sickness"},
-    "rest":          {"desc": "Sleep safely and recover stamina"},
-    "teach":         {"desc": "Pass on how earlier peoples lived"},
-    "track":         {"desc": "Find and follow animals"}
+  "protein": {
+   "title": "Protein",
+   "functions": [
+    "trap",
+    "pierce",
+    "fish",
+    "butcher",
+    "preserve"
+   ]
+  },
+  "plants": {
+   "title": "Fruit and vegetables",
+   "functions": [
+    "forage",
+    "dig",
+    "repel_insects"
+   ]
+  },
+  "shelter": {
+   "title": "Temporary shelter",
+   "functions": [
+    "cover",
+    "frame",
+    "insulate",
+    "bind"
+   ]
+  },
+  "fire": {
+   "title": "Fire and light",
+   "functions": [
+    "ignite",
+    "fuel",
+    "light"
+   ]
+  },
+  "mobility": {
+   "title": "Travel and traversal",
+   "functions": [
+    "climb",
+    "float",
+    "sail",
+    "haul",
+    "navigate"
+   ]
+  },
+  "security": {
+   "title": "Defence",
+   "functions": [
+    "strike",
+    "pierce",
+    "envenom",
+    "alarm"
+   ]
+  },
+  "making": {
+   "title": "Making and mending",
+   "functions": [
+    "cut",
+    "bind",
+    "sew",
+    "hammer",
+    "sharpen"
+   ]
+  },
+  "care": {
+   "title": "Care of young and old",
+   "functions": [
+    "nourish",
+    "heal",
+    "rest"
+   ]
+  },
+  "knowledge": {
+   "title": "Knowledge",
+   "functions": [
+    "teach",
+    "track"
+   ]
   }
+ },
+ "functions": {
+  "carry_water": {
+   "desc": "Hold and transport drinking water"
+  },
+  "purify_water": {
+   "desc": "Make found water safe to drink"
+  },
+  "boil": {
+   "desc": "Heat water or food in a vessel",
+   "action": "boil"
+  },
+  "trap": {
+   "desc": "Catch animals without being present",
+   "book": "trapping"
+  },
+  "pierce": {
+   "desc": "Kill or hold at a distance with a point",
+   "book": "trapping"
+  },
+  "fish": {
+   "desc": "Take fish from water",
+   "action": "fish",
+   "book": "fishing"
+  },
+  "butcher": {
+   "desc": "Turn a carcass into meat, hide, sinew and bone",
+   "action": "cut",
+   "book": "trapping"
+  },
+  "preserve": {
+   "desc": "Keep food edible while travelling",
+   "book": "foraging"
+  },
+  "forage": {
+   "desc": "Gather fruit, nuts, greens and roots",
+   "book": "foraging"
+  },
+  "dig": {
+   "desc": "Break and move soil",
+   "action": "dig",
+   "book": "foraging"
+  },
+  "repel_insects": {
+   "desc": "Drive off or survive stinging insects",
+   "book": "foraging"
+  },
+  "cover": {
+   "desc": "Shed rain, wind and sun",
+   "book": "husbandry"
+  },
+  "frame": {
+   "desc": "Hold a cover up",
+   "book": "husbandry"
+  },
+  "insulate": {
+   "desc": "Keep body heat in",
+   "book": "husbandry"
+  },
+  "bind": {
+   "desc": "Tie, lash and hang"
+  },
+  "ignite": {
+   "desc": "Start a fire"
+  },
+  "fuel": {
+   "desc": "Keep a fire burning"
+  },
+  "light": {
+   "desc": "See after dark"
+  },
+  "climb": {
+   "desc": "Go up trees, cliffs and buildings"
+  },
+  "float": {
+   "desc": "Stay on top of water"
+  },
+  "sail": {
+   "desc": "Catch wind to move a float"
+  },
+  "haul": {
+   "desc": "Move more than one person can carry",
+   "book": "husbandry"
+  },
+  "navigate": {
+   "desc": "Know where you are and where the herd went",
+   "book": "tracking"
+  },
+  "strike": {
+   "desc": "Fight at arm's length"
+  },
+  "envenom": {
+   "desc": "Add venom or irritant to a weapon or trap"
+  },
+  "alarm": {
+   "desc": "Warn the camp",
+   "book": "tracking"
+  },
+  "cut": {
+   "desc": "Slice, carve and skin",
+   "action": "cut"
+  },
+  "sew": {
+   "desc": "Join hide and cloth",
+   "action": "sew"
+  },
+  "hammer": {
+   "desc": "Drive, pound and knap",
+   "action": "hammer"
+  },
+  "sharpen": {
+   "desc": "Restore an edge",
+   "action": "sharpen"
+  },
+  "nourish": {
+   "desc": "Food the youngest and oldest can eat",
+   "book": "husbandry"
+  },
+  "heal": {
+   "desc": "Treat wounds, stings and sickness",
+   "book": "first_aid"
+  },
+  "rest": {
+   "desc": "Sleep safely and recover stamina",
+   "book": "husbandry"
+  },
+  "teach": {
+   "desc": "Pass on how earlier peoples lived"
+  },
+  "track": {
+   "desc": "Find and follow animals",
+   "book": "tracking"
+  }
+ }
 }

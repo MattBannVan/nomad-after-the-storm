@@ -101,6 +101,8 @@ namespace Afterfall.Persistence
             foreach (KeyValuePair<string, int> kv in w.Tech.Progress) dto.TechProgress[kv.Key] = kv.Value;
             dto.StoryChapter = w.Story.Chapter;
             dto.StoryAnnounced = w.Story.Announced;
+            foreach (Afterfall.Domain.Story.JournalEntry e in w.Journal.Entries)
+                dto.Journal.Add(new JournalEntryDto { Subject = e.Subject, Book = e.Book, Day = e.Day, Recipes = new List<string>(e.Recipes) });
             dto.DiscoveredPois.AddRange(w.Exploration.DiscoveredPois);
             dto.DiscoveredPois.Sort(StringComparer.Ordinal);
             foreach (Afterfall.Domain.Vehicles.VehicleState v in Sorted(w.Vehicles))
@@ -491,6 +493,14 @@ namespace Afterfall.Persistence
             foreach (KeyValuePair<string, int> kv in dto.TechProgress) w.Tech.Progress[kv.Key] = kv.Value;
             w.Story.Chapter = Math.Max(0, dto.StoryChapter);
             w.Story.Announced = dto.StoryAnnounced;
+            foreach (JournalEntryDto e in dto.Journal ?? new List<JournalEntryDto>())
+            {
+                if (string.IsNullOrEmpty(e.Subject) || w.Journal.On(e.Subject) != null) continue;
+                var entry = new Afterfall.Domain.Story.JournalEntry { Subject = e.Subject, Book = e.Book ?? "", Day = e.Day };
+                foreach (string id in e.Recipes ?? new List<string>())
+                    if (content.Recipes.ContainsKey(id)) entry.Recipes.Add(id);
+                w.Journal.Entries.Add(entry);
+            }
             UnpackBits(dto.ExploredCells, w.Exploration.Revealed);
             foreach (long chunk in dto.SeededChunks ?? new List<long>()) w.SeededChunks.Add(chunk);
             foreach (long chunk in dto.DormantChunks ?? new List<long>()) w.DormantChunks.Add(chunk);

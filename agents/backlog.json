@@ -61,7 +61,7 @@
   {"id": "WP-18", "title": "A world of city, ranches, orchards and a library", "agent": "copilot", "layer": "sim", "status": "ready", "depends": [],
    "goal": "The generator always places a reachable library near the start, ranches with rope and herds, orchards with fruit trees, and warehouse districts with packaged food, and rivers or lakes that must be crossed to reach later chapter targets. Deterministic per seed.",
    "scope": ["Assets/_Afterfall/Scripts/Domain/World"], "verify": ["BasinTests", "RegionTests", "ProgressionTests"]},
-  {"id": "WP-19", "title": "Library books teach nomad recipes", "agent": "copilot", "layer": "sim", "status": "ready", "depends": ["WP-01"],
+  {"id": "WP-19", "title": "Library books teach nomad recipes", "agent": "copilot", "layer": "sim", "status": "done", "depends": ["WP-01"],
    "goal": "Finish the readable 'recipes taught' rule: registry recipes are hidden until the book for their function has been read, and the journal records which historical people the method came from. Neither the journal nor the links from books to recipes exist yet: add a saved journal to the simulation and map each registry function to the book that teaches it. Showing the journal on screen is a separate presentation task.",
    "scope": ["Assets/_Afterfall/Scripts/Domain/Items", "Assets/_Afterfall/Scripts/Domain/Crafting", "Assets/_Afterfall/Scripts/Domain/Story", "Assets/_Afterfall/Scripts/Services", "Assets/_Afterfall/Resources/Content", "tools/registry"], "verify": ["ReadingTests", "ContentAndCraftingTests", "PersistenceTests"]},
   {"id": "WP-20", "title": "Solar storm weather", "agent": "copilot", "layer": "sim", "status": "ready", "depends": [],

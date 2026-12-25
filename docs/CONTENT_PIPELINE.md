@@ -27,6 +27,7 @@ Field names are case-insensitive camelCase versions of the C# properties. Item a
 { "id": "gears", "name": "Machine Gears", "inputs": ["iron_ingot:1"], "outputs": ["gear:2"],
   "station": "workshop", "requiredTech": "electricity", "duration": 6, "category": "Machining" }
 ```
+- `taughtBy` names a readable subject (`"husbandry"`): the recipe cannot be made until any item on that subject has been read (`JournalRules.Knows`); the check reports it as locked with the subject to read. `origin` is whose method it was; the journal shows it. Both are written by the registry from `taxonomy.json` (each function's `book`) and `seed.json` (each assembly's `function` and `people`); do not set them by hand.
 - `station: ""` makes a hand recipe. `"workbench"` needs a completed workbench within 5 m; `"campfire"` needs a lit campfire within 5 m. Machine stations (`furnace`, `workshop`, `water_pump`) are run by machines and selected in the machine panel.
 - Every station must be provided by some building's `craftingStation` or `machine.station`.
 

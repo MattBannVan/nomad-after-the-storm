@@ -159,6 +159,8 @@ namespace Afterfall.Domain.Content
                         errors.Add($"Recipe {r.Id}: makes the device '{o.ItemId}'; only noise and smoke devices outside the explosive family are made.");
                 if (!string.IsNullOrEmpty(r.Station) && !stations.Contains(r.Station)) errors.Add($"Recipe {r.Id}: no building provides station '{r.Station}'.");
                 CheckTech(db, errors, $"Recipe {r.Id}", r.RequiredTech);
+                if (!string.IsNullOrEmpty(r.TaughtBy) && !Afterfall.Domain.Story.JournalRules.IsSubject(r.TaughtBy, db.Items))
+                    errors.Add($"Recipe {r.Id}: no book covers '{r.TaughtBy}'.");
             }
 
             foreach (BuildingDefinition b in db.Buildings.Values)

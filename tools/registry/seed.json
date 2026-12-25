@@ -1082,7 +1082,9 @@
    "station": "",
    "duration": 20,
    "category": "Nomad",
-   "asset_prompt": "a small conical hide tent on wooden poles, weathered, post-apocalyptic nomad camp, game asset"
+   "asset_prompt": "a small conical hide tent on wooden poles, weathered, post-apocalyptic nomad camp, game asset",
+   "function": "cover",
+   "people": "the tipi of the Plains peoples of North America"
   },
   {
    "id": "torch",
@@ -1099,7 +1101,8 @@
    "station": "",
    "duration": 8,
    "category": "Nomad",
-   "asset_prompt": "a hand-made torch, branch wrapped in cloth and twine, game asset"
+   "asset_prompt": "a hand-made torch, branch wrapped in cloth and twine, game asset",
+   "function": "light"
   },
   {
    "id": "crude_spear",
@@ -1116,7 +1119,9 @@
    "station": "",
    "duration": 12,
    "category": "Nomad",
-   "asset_prompt": "a rough wooden spear with a carved point, game asset"
+   "asset_prompt": "a rough wooden spear with a carved point, game asset",
+   "function": "pierce",
+   "people": "the fire-hardened spears of the earliest hunters"
   },
   {
    "id": "jerky",
@@ -1133,7 +1138,9 @@
    "station": "campfire",
    "duration": 40,
    "category": "Nomad",
-   "asset_prompt": "strips of dried meat on a wooden rack, game asset"
+   "asset_prompt": "strips of dried meat on a wooden rack, game asset",
+   "function": "preserve",
+   "people": "the borts of Mongol herders and the pemmican of the Cree"
   },
   {
    "id": "hide_sleeping_bag",
@@ -1151,7 +1158,9 @@
    "station": "",
    "duration": 30,
    "category": "Nomad",
-   "asset_prompt": "a rolled sleeping bag sewn from animal hide, game asset"
+   "asset_prompt": "a rolled sleeping bag sewn from animal hide, game asset",
+   "function": "insulate",
+   "people": "the buffalo robes of the Plains peoples"
   },
   {
    "id": "raft",
@@ -1170,7 +1179,8 @@
    "station": "",
    "duration": 60,
    "category": "Nomad",
-   "asset_prompt": "a makeshift raft of blue plastic drums and planks lashed with rope, game asset"
+   "asset_prompt": "a makeshift raft of blue plastic drums and planks lashed with rope, game asset",
+   "function": "float"
   },
   {
    "id": "sail_raft",
@@ -1191,7 +1201,8 @@
    "station": "",
    "duration": 90,
    "category": "Nomad",
-   "asset_prompt": "a makeshift raft with a tarp sail on a pole mast, drums and planks, game asset"
+   "asset_prompt": "a makeshift raft with a tarp sail on a pole mast, drums and planks, game asset",
+   "function": "sail"
   },
   {
    "id": "travois",
@@ -1210,7 +1221,9 @@
    "station": "",
    "duration": 30,
    "category": "Nomad",
-   "asset_prompt": "a travois drag sled of two long poles with a tarp bed lashed between, game asset"
+   "asset_prompt": "a travois drag sled of two long poles with a tarp bed lashed between, game asset",
+   "function": "haul",
+   "people": "the travois of the Plains peoples"
   },
   {
    "id": "climbing_line",
@@ -1226,7 +1239,8 @@
    "station": "",
    "duration": 15,
    "category": "Nomad",
-   "asset_prompt": "a coil of knotted climbing rope with an improvised steel hook, game asset"
+   "asset_prompt": "a coil of knotted climbing rope with an improvised steel hook, game asset",
+   "function": "climb"
   },
   {
    "id": "venom_jar",
@@ -1242,7 +1256,8 @@
    "station": "",
    "duration": 10,
    "category": "Nomad",
-   "asset_prompt": "a glass jar holding a papery wasp nest, sealed with cloth, game asset"
+   "asset_prompt": "a glass jar holding a papery wasp nest, sealed with cloth, game asset",
+   "function": "envenom"
   },
   {
    "id": "venom_spear",
@@ -1258,7 +1273,8 @@
    "station": "",
    "duration": 10,
    "category": "Nomad",
-   "asset_prompt": "a wooden spear with a dark stained tip bound in cord, game asset"
+   "asset_prompt": "a wooden spear with a dark stained tip bound in cord, game asset",
+   "function": "envenom"
   },
   {
    "id": "smudge_pot",
@@ -1274,7 +1290,9 @@
    "station": "",
    "duration": 10,
    "category": "Nomad",
-   "asset_prompt": "an old metal can with smoke holes hanging from a wire handle, smouldering, game asset"
+   "asset_prompt": "an old metal can with smoke holes hanging from a wire handle, smouldering, game asset",
+   "function": "repel_insects",
+   "people": "the smudge fires herders lit against biting insects"
   },
   {
    "id": "rope_corral",
@@ -1292,7 +1310,9 @@
    "station": "",
    "duration": 30,
    "category": "Nomad",
-   "asset_prompt": "a 3 metre fence panel of two wooden stakes and three strands of rope, game asset"
+   "asset_prompt": "a 3 metre fence panel of two wooden stakes and three strands of rope, game asset",
+   "function": "trap",
+   "people": "the corrals reindeer herders drove their animals into"
   },
   {
    "id": "alarm_line",
@@ -1308,7 +1328,8 @@
    "station": "",
    "duration": 10,
    "category": "Nomad",
-   "asset_prompt": "tin cans and a small bell strung on twine between two stakes, game asset"
+   "asset_prompt": "tin cans and a small bell strung on twine between two stakes, game asset",
+   "function": "alarm"
   }
  ]
 }
