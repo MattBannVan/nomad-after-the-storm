@@ -16,6 +16,10 @@ python3 tools/assets/assets.py plan || exit 1
 python3 tools/assets/assets.py audio | head -2
 cat <<'EOF'
 
+To use models you already have (spends nothing):
+  python3 tools/assets/intake.py scan   "$HOME/Downloads"
+  python3 tools/assets/intake.py import "$HOME/Downloads" --source "<where from, licence>"
+
 To create the assets (uses your Meshy and ElevenLabs credits):
   python3 tools/assets/assets.py models --spend --max-credits 700
   ELEVENLABS_API_KEY=... python3 tools/assets/assets.py audio --spend

@@ -49,6 +49,7 @@ set it yourself when calling `dotnet test` directly.
 | Story chapters and objectives | `Assets/_Afterfall/Resources/Content/story.json`, `Domain/Story` |
 | Registry (needs, functions, elements, assemblies) | `tools/registry/` |
 | Meshy and ElevenLabs asset list | `tools/assets/manifest.json` |
+| Taking in models already downloaded | `tools/assets/intake.py` (`scan`, then `import --source`) |
 
 ## Checks before a pull request
 

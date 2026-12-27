@@ -9,6 +9,7 @@ status=0
 
 python3 -m unittest discover -s tools/registry -p 'test_*.py' 2>&1 | tail -3 || status=1
 python3 -m unittest discover -s scripts/agents -p 'test_*.py' 2>&1 | tail -3 || status=1
+python3 -m unittest discover -s tools/assets -p 'test_*.py' --buffer 2>&1 | tail -3 || status=1
 python3 tools/generate_meta.py --check || { echo "Missing .meta files: run python3 tools/generate_meta.py"; status=1; }
 
 proj=tools/dotnet/AfterfallSim.Tests/AfterfallSim.Tests.csproj
