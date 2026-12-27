@@ -65,6 +65,7 @@ jobs:
         run: |
           python3 -m unittest discover -s tools/registry -p 'test_*.py'
           python3 -m unittest discover -s scripts/agents -p 'test_*.py'
+          python3 -m unittest discover -s tools/assets -p 'test_*.py' --buffer
       - name: Generated files match their sources
         run: |
           python3 tools/registry/registry.py all > /dev/null

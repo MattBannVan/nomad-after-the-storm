@@ -30,6 +30,12 @@ Unity cannot run in batch mode while the same project is open in the editor.
 `UNITY_CONTENTS=<editor Contents or Data folder> ./bootstrap.sh --only unity` compile-checks every
 assembly against Unity's reference DLLs. It catches API and type errors only; it does not run anything.
 
+## Models brought in with tools/assets/intake.py
+
+They land in `Assets/_Nomad/Generated/Models/<id>/model.<ext>` and are listed in `tools/assets/generated.json`.
+`.fbx` and `.obj` import as they are; `.glb` and `.gltf` need the `com.unity.cloud.gltfast` package (WP-16).
+Check each in the editor for scale (a person is about 1.8 m), up axis, pivot at the feet, and materials.
+
 ## Report
 
 State which of these you ran and the numbers. If none could run, say the work is unverified in Unity.
